@@ -12,51 +12,51 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- build:assets -->
-<link rel="stylesheet" href="./assets/css/style.css?v=043403505a">
+<link rel="stylesheet" href="./assets/css/style.css?v=d2d646fc24">
 <script type="importmap">
 {
   "imports": {
-    "./assets/js/celebrate.js": "./assets/js/celebrate.js?v=bc7b0120b6",
+    "./assets/js/celebrate.js": "./assets/js/celebrate.js?v=894aa90e22",
     "./assets/js/clock.js": "./assets/js/clock.js?v=0683fdc4c1",
     "./assets/js/coins.js": "./assets/js/coins.js?v=a8e2063186",
     "./assets/js/config.js": "./assets/js/config.js?v=0346da0b24",
     "./assets/js/day.js": "./assets/js/day.js?v=187088ee74",
     "./assets/js/dialog.js": "./assets/js/dialog.js?v=84503b01cb",
     "./assets/js/flags.js": "./assets/js/flags.js?v=ebd87b5dd2",
-    "./assets/js/ledger.js": "./assets/js/ledger.js?v=0dae01c1e1",
+    "./assets/js/ledger.js": "./assets/js/ledger.js?v=91fab62d54",
     "./assets/js/main.js": "./assets/js/main.js?v=e4def7ca1b",
     "./assets/js/mute.js": "./assets/js/mute.js?v=89113d5f39",
     "./assets/js/ntfy.js": "./assets/js/ntfy.js?v=544dd47cea",
     "./assets/js/picker.js": "./assets/js/picker.js?v=378c30f72b",
     "./assets/js/qr.js": "./assets/js/qr.js?v=231b294bb3",
-    "./assets/js/sales.js": "./assets/js/sales.js?v=36f6c23cb9",
+    "./assets/js/sales.js": "./assets/js/sales.js?v=5cd69d1d51",
     "./assets/js/screen.js": "./assets/js/screen.js?v=6bac2389a7",
     "./assets/js/settings.js": "./assets/js/settings.js?v=cf45b54bd0",
     "./assets/js/sound.js": "./assets/js/sound.js?v=5839438c71",
     "./assets/js/storage.js": "./assets/js/storage.js?v=638f8f3968",
-    "./assets/js/ui.js": "./assets/js/ui.js?v=c03676d86c",
+    "./assets/js/ui.js": "./assets/js/ui.js?v=6b503a52ed",
     "./assets/js/util.js": "./assets/js/util.js?v=49b725b52d"
   }
 }
 </script>
-<link rel="modulepreload" href="./assets/js/celebrate.js?v=bc7b0120b6">
+<link rel="modulepreload" href="./assets/js/celebrate.js?v=894aa90e22">
 <link rel="modulepreload" href="./assets/js/clock.js?v=0683fdc4c1">
 <link rel="modulepreload" href="./assets/js/coins.js?v=a8e2063186">
 <link rel="modulepreload" href="./assets/js/config.js?v=0346da0b24">
 <link rel="modulepreload" href="./assets/js/day.js?v=187088ee74">
 <link rel="modulepreload" href="./assets/js/dialog.js?v=84503b01cb">
 <link rel="modulepreload" href="./assets/js/flags.js?v=ebd87b5dd2">
-<link rel="modulepreload" href="./assets/js/ledger.js?v=0dae01c1e1">
+<link rel="modulepreload" href="./assets/js/ledger.js?v=91fab62d54">
 <link rel="modulepreload" href="./assets/js/mute.js?v=89113d5f39">
 <link rel="modulepreload" href="./assets/js/ntfy.js?v=544dd47cea">
 <link rel="modulepreload" href="./assets/js/picker.js?v=378c30f72b">
 <link rel="modulepreload" href="./assets/js/qr.js?v=231b294bb3">
-<link rel="modulepreload" href="./assets/js/sales.js?v=36f6c23cb9">
+<link rel="modulepreload" href="./assets/js/sales.js?v=5cd69d1d51">
 <link rel="modulepreload" href="./assets/js/screen.js?v=6bac2389a7">
 <link rel="modulepreload" href="./assets/js/settings.js?v=cf45b54bd0">
 <link rel="modulepreload" href="./assets/js/sound.js?v=5839438c71">
 <link rel="modulepreload" href="./assets/js/storage.js?v=638f8f3968">
-<link rel="modulepreload" href="./assets/js/ui.js?v=c03676d86c">
+<link rel="modulepreload" href="./assets/js/ui.js?v=6b503a52ed">
 <link rel="modulepreload" href="./assets/js/util.js?v=49b725b52d">
 <script type="module" src="./assets/js/main.js?v=e4def7ca1b"></script>
 <!-- /build:assets -->
@@ -91,10 +91,10 @@
         </div>
       </div>
 
-      <section class="today" aria-label="Today’s loans issued">
-        <p class="today-label"><span class="flag" id="flag" aria-hidden="true"></span><span id="todayLabel">Issued amount</span></p>
+      <section class="today" aria-label="Today’s total payout">
+        <p class="today-label"><span class="flag" id="flag" aria-hidden="true"></span><span id="todayLabel">Total payout</span></p>
         <div class="total" id="total">€0.00</div>
-        <div class="count" id="count"><strong>0</strong> loans issued</div>
+        <div class="count" id="count"><strong>0</strong> transactions</div>
       </section>
       <p class="note">Only loans from users who haven’t rejected PostHog consent.</p>
     </main>

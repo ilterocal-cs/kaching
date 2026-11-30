@@ -24,7 +24,7 @@ let running = false;
 
 export const isCelebrating = () => running;
 
-// s: { amount, currency, eur, label, test?, total?, count? }. Test sales never touch totals.
+// s: { amount, currency, eur, label, drawdown?, test?, total?, count? }. Test sales never touch totals.
 export function enqueue(s) {
   queue.push(s);
   runQueue();
@@ -59,7 +59,7 @@ async function celebrate(s, hold) {
     t.setAttribute("aria-hidden", "true");
     windowEl.appendChild(t);
   });
-  const title = s.test ? "Test loan" : (s.label || (big ? "Big loan!" : "New loan"));
+  const title = s.test ? "Test loan" : (s.label || (s.drawdown ? (big ? "Big drawdown!" : "Drawdown") : (big ? "Big loan!" : "New loan")));
   // Title on one line; for non-euro markets the euro value underneath, large.
   burstLabel.textContent = title;
   if (s.currency !== BASE) {

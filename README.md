@@ -1,6 +1,6 @@
 # Ka-ching
 
-A full-screen sales display for the office. Every time a sale happens on our platform, the screen plays a cash-register "ka-ching", pops the amount up in register-style number tabs, and showers the screen with coins. Between sales it shows the market's flag, today's total in euros, the number of loans issued, and a "till roll" of recent loans.
+A full-screen sales display for the office. Every time a sale happens on our platform, the screen plays a cash-register "ka-ching", pops the amount up in register-style number tabs, and showers the screen with coins. Between sales it shows the market's flag, today's total payout in euros, the number of transactions, and a "till roll" of recent loans.
 
 It currently runs for Poland (PLN), with Sweden, Finland and Estonia also set up. Each market has its own currency and a rate to EUR, and the daily total is summed in EUR.
 
@@ -36,17 +36,18 @@ In PostHog: **Data pipelines → New → Destination → HTTP Webhook**.
 | --- | --- |
 | Webhook URL | `https://ntfy.sh/<your-topic>` |
 | Method | `POST` |
-| Filter | Only the `loan_issued` event |
+| Filter | The `loan_issued` and `drawdown_completed` events |
 | Body | See below |
 
 ```json
 {
   "amount": "{event.properties.amount}",
-  "market": "{event.properties.market}"
+  "market": "{event.properties.market}",
+  "event": "{event.event}"
 }
 ```
 
-The `loan_issued` event has two properties, `amount` (in the market's local currency) and `market` (e.g. `PL`). Both are required. Optionally add `label` to show a product name. Keep the body small: ntfy.sh limits messages to about 4 KB.
+The `loan_issued` event has two properties, `amount` (in the market's local currency) and `market` (e.g. `PL`). Both are required. `event` is optional: `drawdown_completed` shows the sale as a drawdown, anything else (or no `event`) as a new loan. Optionally add `label` to show a product name. Keep the body small: ntfy.sh limits messages to about 4 KB.
 
 Use the destination's test button. The display should ka-ching within a few seconds.
 
@@ -86,7 +87,7 @@ Each market maps to a local currency and a rate to EUR:
 
 The list and rates live in the code (`defaults.markets` in `public/assets/js/config.js`) and can't be changed in Settings or the URL. To add a country or change a rate, edit that list and deploy; a new market then appears in the market picker. Denmark (`DK`), the United Kingdom (`UK`), Spain (`ES`) and Czechia (`CZ`) are commented out there until PostHog sends their loans; uncomment them to enable them.
 
-**Each screen shows one market,** with its flag next to the "Issued amount (30.11.2026)" label (today's date in the market's time zone). Pick it with the flag dropdown in the top bar (next to the gear icon) or with `?market=PL`. Markets you add show no flag until one is added in `public/assets/js/flags.js`. All markets can post to the same ntfy topic; a screen ignores sales from other markets. Changing the market starts a fresh day and re-reads today's sales for the new market from ntfy.
+**Each screen shows one market,** with its flag next to the "Total payout (30.11.2026)" label (today's date in the market's time zone). Pick it with the flag dropdown in the top bar (next to the gear icon) or with `?market=PL`. Markets you add show no flag until one is added in `public/assets/js/flags.js`. All markets can post to the same ntfy topic; a screen ignores sales from other markets. Changing the market starts a fresh day and re-reads today's sales for the new market from ntfy.
 
 - Each sale is shown in its local currency with its local symbol, in whole units (e.g. `+199 zł`, `+£50`). The celebration also shows the EUR value in large type.
 - The daily total and the big-sale threshold are in EUR.
@@ -104,6 +105,7 @@ The page accepts a JSON body:
 - `amount` is in the market's local currency. It can be a number or a string (`"49.90"`, `"49,90"`, `"49.90 zł"`).
 - `market` must match the screen's selected market (case doesn't matter). Other markets are ignored.
 - Negative amounts (refunds) show in red and subtract from the total.
+- `event: "drawdown_completed"` shows the celebration as “Drawdown” and marks the till roll line with a drawdown icon (arrow into a tray). Drawdowns count in the total like loans.
 - `label` (or `product` / `name`) appears on the till roll and under the celebration.
 - Messages without a readable amount or without a matching market are ignored.
 

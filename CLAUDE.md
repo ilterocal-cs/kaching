@@ -8,7 +8,7 @@ An office "ka-ching" sales display. A static page (`public/index.html` + `public
 
 Currently live for one market, Poland (PLN). Enabled markets are PL, SE, FI and EE (see `defaults.markets` and the README table; keep them in sync). DK, UK, ES and CZ are commented out in `defaults.markets` until the PostHog integration sends them; their flags, zones and the DK photo stay in place. It is designed to become multi-country: each market maps to a currency and a fixed rate to EUR, and totals are summed in EUR.
 
-The PostHog sale event `loan_issued` sends only `amount` (local currency) and `market` (e.g. `PL`).
+The PostHog events `loan_issued` and `drawdown_completed` send `amount` (local currency), `market` (e.g. `PL`) and an optional `event` (the event name).
 
 Data flow: platform → PostHog `loan_issued` event → PostHog HTTP Webhook destination → `https://ntfy.sh/<topic>` → page via SSE.
 
@@ -56,6 +56,7 @@ Dependency direction (no cycles): `util`, `storage`, `qr`, `flags`, `dialog` →
 - **Market filter:** `cleanStr(obj.market).toUpperCase()` must equal `cfg.market`, else return `null`. A screen only ever counts its own market; messages without a market are ignored.
 - Amount: `toNum(obj.amount)`, which accepts numbers and strings with currency symbols or a decimal comma. The amount field name is fixed (`amount`).
 - Currency and rate come from `cfg.markets[cfg.market]`; `eur = round(amount * rate, 2)`.
+- Drawdown: `cleanStr(obj.event).toLowerCase() === "drawdown_completed"` sets `sale.drawdown`. It is stored on the till roll entry (`drawdown: true`, omitted otherwise), titles the celebration “Drawdown” / “Big drawdown!” and adds the drawdown icon (`DRAWDOWN_ICON` in `ui.js`) to the roll line. Drawdowns count in the total and count like loans.
 - Label: `obj.label || obj.product || obj.name`, max 60 chars.
 - `cleanStr` drops empty strings and unrendered templates (`{...}`).
 - Return `null` (ignore the message) if the amount isn't finite.
@@ -72,7 +73,7 @@ Dependency direction (no cycles): `util`, `storage`, `qr`, `flags`, `dialog` →
 - Changing the market resets the day (`day.market` differs) with no `lastId`, so `connect()` replays the stream from midnight and counts today's sales for the new market.
 - Rates are fixed and hand-set. Changing them does not recalculate sales already counted today (each sale stores its own `eur`).
 - The total, the big-sale threshold (`cfg.big`) and the "≈ €" hint on the celebration are in EUR. Individual sales display in their local currency. All amounts are whole units (no cents) with local symbols placed the local way (`fmt` in `util.js`: `€2,000`, `2,000 zł`); currencies without a `SYMBOLS` entry fall back to Intl's formatting. In the pop-up, letters stay on one tab (`zł`), and for non-euro markets the `≈ €` value shows large under the title.
-- The main screen label reads `Issued amount (DD.MM.YYYY)` (the counted day from `day.key`, e.g. `30.11.2026`) with the market’s flag (`flags.js`) before it and no market code. Flags are inline SVG on purpose: no image files, and flag emoji don't render on Windows or many TV browsers. A market without a flag entry just shows no flag; when adding a default market, add its flag, its time zone (`ZONES` in `clock.js`) and, for a new currency, its symbol (`SYMBOLS` in `util.js`) too.
+- The main screen label reads `Total payout (DD.MM.YYYY)` (the counted day from `day.key`, e.g. `30.11.2026`) with the market’s flag (`flags.js`) before it and no market code. Flags are inline SVG on purpose: no image files, and flag emoji don't render on Windows or many TV browsers. A market without a flag entry just shows no flag; when adding a default market, add its flag, its time zone (`ZONES` in `clock.js`) and, for a new currency, its symbol (`SYMBOLS` in `util.js`) too.
 
 ### Celebration queue
 
@@ -117,7 +118,7 @@ Keys `kaching.cfg.v2` (shape: `defaults` in `config.js`) and `kaching.day.v2` (s
 - The QR code is generated in-page on purpose: never use a CDN library or an online QR API, because the URL contains the topic. `setupUrl()` includes `topic`, `market`, `big` and `sound=0` when muted. Call `renderQr()` whenever `cfg` changes. The QR is up to 420 px wide (`min(420px, 60vmin, …)`). The **Copy link** button under it copies `setupUrl()` (falls back to `prompt()` without clipboard access). Dark modules on paper background in both themes (scanners need dark-on-light).
 - The main screen is meant to be read from across a room: big type, minimal text, controls hidden when idle.
 - Copy: sentence case, plain words, typographic apostrophes (’) in visible text.
-- Visible wording is about loans, not sales: "loans issued", "New loan", "Big loan!", "Test loan", "Play a test loan". Code identifiers (`sale`, `parseSale`, `day.sales`) keep the old names.
+- Visible wording is about loans, not sales: "Total payout", "transactions" (the count), "New loan", "Big loan!", "Drawdown", "Big drawdown!", "Test loan", "Play a test loan". Code identifiers (`sale`, `parseSale`, `day.sales`) keep the old names.
 
 ## Testing
 
@@ -130,6 +131,7 @@ There are no automated tests. To check changes:
    curl -d '{"amount": 199, "market": "PL"}' https://ntfy.sh/<test-topic>
    curl -d '{"amount": 20000, "market": "PL"}' https://ntfy.sh/<test-topic>  # big sale (≈ €4,600)
    curl -d '{"amount": -20, "market": "PL"}' https://ntfy.sh/<test-topic>    # refund
+   curl -d '{"amount": 350, "market": "PL", "event": "drawdown_completed"}' https://ntfy.sh/<test-topic>  # drawdown
    curl -d '{"amount": "49,90", "market": "pl"}' https://ntfy.sh/<test-topic> # decimal comma, lower-case market
    curl -d '{"amount": 50, "market": "SE"}' https://ntfy.sh/<test-topic>     # other market: must be ignored on a PL screen
    curl -d '49.90' https://ntfy.sh/<test-topic>                              # plain number: must be ignored

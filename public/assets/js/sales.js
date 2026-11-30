@@ -3,6 +3,7 @@ import { toNum, cleanStr } from "./util.js";
 import { cfg } from "./config.js";
 
 // Only JSON messages for the selected market count, e.g. {"amount": 199, "market": "PL"}.
+// Optional "event": "drawdown_completed" marks a drawdown; anything else is a new loan.
 // Everything else returns null and is ignored.
 export function parseSale(text) {
   let obj = null;
@@ -14,5 +15,6 @@ export function parseSale(text) {
   if (!isFinite(amount)) return null;
   const { currency, rate } = cfg.markets[market];
   const eur = Math.round(amount * rate * 100) / 100;
-  return { amount, currency, market, eur, label: cleanStr(obj.label || obj.product || obj.name).slice(0, 60) };
+  const drawdown = cleanStr(obj.event).toLowerCase() === "drawdown_completed";
+  return { amount, currency, market, eur, drawdown, label: cleanStr(obj.label || obj.product || obj.name).slice(0, 60) };
 }

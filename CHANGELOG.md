@@ -6,6 +6,7 @@ Each entry describes what changed for people using or running the display.
 ## 2026-11-30
 
 ### Added
+- Drawdowns: messages with `"event": "drawdown_completed"` celebrate as “Drawdown” (or “Big drawdown!”) and get a drawdown icon in the till roll.
 - Note at the bottom of the screen: only new loans from users who haven’t rejected PostHog consent are counted; drawdowns aren’t included.
 - QR button in the top bar opens the setup QR code and **Copy link** in a modal. The button is hidden until a topic is set.
 - Sound on/off button in the top bar.
@@ -15,7 +16,8 @@ Each entry describes what changed for people using or running the display.
 ### Changed
 - Drawdowns are now counted too; the note at the bottom of the screen no longer says they’re excluded.
 - The till roll scrolls (no visible scrollbar) and shows the last 60 loans instead of 30.
-- The main label reads “Issued amount (30.11.2026)” (today’s date in the market’s time zone) with the market’s flag, instead of “Today · PL”, in slightly smaller type.
+- The main label reads “Total payout (30.11.2026)” (today’s date in the market’s time zone) with the market’s flag, instead of “Today · PL”, in slightly smaller type.
+- The count under the total reads “transactions” instead of “loans issued”.
 - The settings dialog is titled “Settings”.
 - The start screen is titled “Live Sales Tracker” with a plain **Start** button and no sound note.
 - New Finland celebration photo.

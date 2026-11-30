@@ -48,7 +48,7 @@ export function recordMessage(m) {
 
   day.total += sale.eur;
   day.count += 1;
-  day.sales.unshift({ t: m.time, amount: sale.amount, currency: sale.currency, market: sale.market, eur: sale.eur, label: sale.label });
+  day.sales.unshift({ t: m.time, amount: sale.amount, currency: sale.currency, market: sale.market, eur: sale.eur, label: sale.label, drawdown: sale.drawdown || undefined });
   day.sales = day.sales.slice(0, 60);
   saveDay();
 

@@ -18,7 +18,7 @@ export function renderTotals() {
   // The counted day's date in the market's zone (day.key is "Y-M-D"), shown as DD.MM.YYYY.
   const [y, m, d] = day.key.split("-");
   const pad = (n) => String(n).padStart(2, "0");
-  $("todayLabel").textContent = `Issued amount (${pad(d)}.${pad(m)}.${y})`;
+  $("todayLabel").textContent = `Total payout (${pad(d)}.${pad(m)}.${y})`;
   const flag = flagSvg(cfg.market);
   if ($("flag").dataset.market !== cfg.market) { $("flag").innerHTML = flag; $("flag").dataset.market = cfg.market; }
   $("flag").hidden = !flag;
@@ -27,7 +27,7 @@ export function renderTotals() {
   $("pickerFlag").hidden = !flag;
   $("pickerCode").textContent = cfg.market;
   totalEl.textContent = fmt(shownTotal);
-  countEl.innerHTML = `<strong>${shownCount}</strong> ${shownCount === 1 ? "loan issued" : "loans issued"}`;
+  countEl.innerHTML = `<strong>${shownCount}</strong> ${shownCount === 1 ? "transaction" : "transactions"}`;
 }
 
 let totalAnim = null;
@@ -57,6 +57,9 @@ export function syncTotals() {
   if (Math.abs(shownTotal - day.total) > 1e-9 || shownCount !== day.count) animateTotalTo(day.total, day.count);
 }
 
+// Arrow into a tray: marks drawdowns in the till roll.
+const DRAWDOWN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>`;
+
 export function renderRoll(freshFirst) {
   rollDate.textContent = fmtToday();
   if (!day.sales.length) {
@@ -69,7 +72,14 @@ export function renderRoll(freshFirst) {
     if (i === 0 && freshFirst) li.className = "fresh";
     const t = document.createElement("span"); t.className = "time"; t.textContent = fmtTime(s.t);
     const l = document.createElement("span"); l.className = "label";
-    l.textContent = s.label || "";
+    if (s.drawdown) {
+      const icon = document.createElement("span");
+      icon.className = "dd-icon"; icon.title = "Drawdown";
+      icon.setAttribute("role", "img"); icon.setAttribute("aria-label", "Drawdown");
+      icon.innerHTML = DRAWDOWN_ICON;
+      l.appendChild(icon);
+    }
+    l.appendChild(document.createTextNode(s.label || ""));
     const a = document.createElement("span"); a.className = "amt" + (s.amount < 0 ? " neg" : "");
     a.textContent = (s.amount >= 0 ? "+" : "") + fmt(s.amount, s.currency);
     li.append(t, l, a);
