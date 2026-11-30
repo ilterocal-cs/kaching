@@ -24,7 +24,7 @@ Hosted on GitHub Pages: https://ilterocal-cs.github.io/kaching/ (deployed from `
 - **No backend.** ntfy.sh is the only relay. Don't add servers, serverless functions or API keys without the user asking.
 - **No secrets in the repo.** The repo is public. Never commit a topic name, PostHog key or token. The topic comes from the URL (`?topic=`) or the settings dialog and is stored in `localStorage`.
 - **Keep `<meta name="robots" content="noindex, nofollow">`** in `public/index.html` so search engines don't index the live page.
-- **No audio or image files.** The sound is synthesized with the Web Audio API and coins are drawn on a canvas. Keep it that way unless asked.
+- **No audio files, one image.** The sound is synthesized with the Web Audio API and coins are drawn on a canvas. The only image is the celebration photo `public/assets/img/kemal.jpg` (shown under the register tabs on every loan, `.burst-photo`). Don't add more unless asked. `build.mjs` doesn't hash images, so replacing the photo needs a new file name to bust caches.
 - **Only external resources:** ntfy.sh (the data) and Google Fonts (Big Shoulders Display, Instrument Sans), with system font fallbacks. The page must still work if fonts fail to load.
 
 ## Code map (`public/assets/js/`)
@@ -77,6 +77,7 @@ Dependency direction (no cycles): `util`, `storage`, `qr`, `flags` → `config` 
 - `s.eur >= cfg.big` (EUR) triggers the bigger sound (second bell and coin pings) and 140 coins instead of 60.
 - The total animates up after each celebration finishes, so the screen counts the sale it just showed.
 - Test sales (`test: true`) celebrate but never touch totals or the roll.
+- Layout of the pop-up (`.burst`, a centred column): register tabs, the photo, then the title and `≈ €` value.
 
 ### Sound
 

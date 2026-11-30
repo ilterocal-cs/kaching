@@ -142,7 +142,8 @@ body.idle .qr-copy { opacity: 0; pointer-events: none; }
 
 /* ---------- celebration ---------- */
 .burst {
-  position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: grid; place-items: center;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: var(--overlay);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   opacity: 0; pointer-events: none; transition: opacity .35s; z-index: 20;
@@ -174,8 +175,16 @@ body.idle .qr-copy { opacity: 0; pointer-events: none; }
 .tab.gap { background: transparent; box-shadow: none; min-width: .2em; }
 .burst.on .tab { animation: popup .55s cubic-bezier(.2, 1.6, .4, 1) forwards; animation-delay: calc(var(--i) * 55ms); }
 @keyframes popup { to { transform: translateY(0); } }
+.burst-photo {
+  display: block; margin-top: 2.5vh; height: 34vh; width: auto; max-width: 90vw; object-fit: cover;
+  border-radius: 10px; border: 6px solid var(--paper);
+  box-shadow: 0 20px 40px rgba(0,0,0,.35); position: relative; z-index: 2;
+  transform: translateY(30px) scale(.9); opacity: 0;
+  transition: transform .5s cubic-bezier(.2, 1.6, .4, 1) .3s, opacity .3s .3s;
+}
+.burst.on .burst-photo { transform: none; opacity: 1; }
 .burst-label {
-  position: absolute; left: 0; right: 0; bottom: 14vh; text-align: center;
+  position: relative; margin-top: 2.5vh; text-align: center;
   font-size: 23px; font-size: clamp(18px, 2.2vw, 36px); color: var(--text); z-index: 2;
   opacity: 0; transition: opacity .4s .5s;
 }
@@ -254,6 +263,7 @@ dialog h2 { font-family: var(--display); font-weight: 800; font-size: 32px; marg
 }
 @media (prefers-reduced-motion: reduce) {
   .burst.on .tab { animation: none; transform: none; }
+  .burst-photo { transform: none; transition: opacity .3s; }
   .roll li.fresh { animation: none; }
   .status[data-state="live"] .dot { animation: none; }
 }
