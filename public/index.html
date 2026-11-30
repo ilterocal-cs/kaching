@@ -12,47 +12,49 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- build:assets -->
-<link rel="stylesheet" href="./assets/css/style.css?v=4fad3d64ef">
+<link rel="stylesheet" href="./assets/css/style.css?v=3df6100628">
 <script type="importmap">
 {
   "imports": {
-    "./assets/js/celebrate.js": "./assets/js/celebrate.js?v=43bf8f734e",
+    "./assets/js/celebrate.js": "./assets/js/celebrate.js?v=ee6cf76add",
     "./assets/js/clock.js": "./assets/js/clock.js?v=0683fdc4c1",
     "./assets/js/coins.js": "./assets/js/coins.js?v=a8e2063186",
-    "./assets/js/config.js": "./assets/js/config.js?v=ccd9f89d79",
+    "./assets/js/config.js": "./assets/js/config.js?v=992ebc192f",
     "./assets/js/day.js": "./assets/js/day.js?v=187088ee74",
     "./assets/js/flags.js": "./assets/js/flags.js?v=ebd87b5dd2",
     "./assets/js/ledger.js": "./assets/js/ledger.js?v=0dae01c1e1",
-    "./assets/js/main.js": "./assets/js/main.js?v=7c88f521e5",
+    "./assets/js/main.js": "./assets/js/main.js?v=fb25c253a4",
     "./assets/js/ntfy.js": "./assets/js/ntfy.js?v=544dd47cea",
+    "./assets/js/picker.js": "./assets/js/picker.js?v=378c30f72b",
     "./assets/js/qr.js": "./assets/js/qr.js?v=231b294bb3",
     "./assets/js/sales.js": "./assets/js/sales.js?v=36f6c23cb9",
     "./assets/js/screen.js": "./assets/js/screen.js?v=7054b6100e",
-    "./assets/js/settings.js": "./assets/js/settings.js?v=4edca009e8",
+    "./assets/js/settings.js": "./assets/js/settings.js?v=85a2ab56f2",
     "./assets/js/sound.js": "./assets/js/sound.js?v=5839438c71",
     "./assets/js/storage.js": "./assets/js/storage.js?v=638f8f3968",
-    "./assets/js/ui.js": "./assets/js/ui.js?v=efc0660b03",
+    "./assets/js/ui.js": "./assets/js/ui.js?v=dd956e1e03",
     "./assets/js/util.js": "./assets/js/util.js?v=49b725b52d"
   }
 }
 </script>
-<link rel="modulepreload" href="./assets/js/celebrate.js?v=43bf8f734e">
+<link rel="modulepreload" href="./assets/js/celebrate.js?v=ee6cf76add">
 <link rel="modulepreload" href="./assets/js/clock.js?v=0683fdc4c1">
 <link rel="modulepreload" href="./assets/js/coins.js?v=a8e2063186">
-<link rel="modulepreload" href="./assets/js/config.js?v=ccd9f89d79">
+<link rel="modulepreload" href="./assets/js/config.js?v=992ebc192f">
 <link rel="modulepreload" href="./assets/js/day.js?v=187088ee74">
 <link rel="modulepreload" href="./assets/js/flags.js?v=ebd87b5dd2">
 <link rel="modulepreload" href="./assets/js/ledger.js?v=0dae01c1e1">
 <link rel="modulepreload" href="./assets/js/ntfy.js?v=544dd47cea">
+<link rel="modulepreload" href="./assets/js/picker.js?v=378c30f72b">
 <link rel="modulepreload" href="./assets/js/qr.js?v=231b294bb3">
 <link rel="modulepreload" href="./assets/js/sales.js?v=36f6c23cb9">
 <link rel="modulepreload" href="./assets/js/screen.js?v=7054b6100e">
-<link rel="modulepreload" href="./assets/js/settings.js?v=4edca009e8">
+<link rel="modulepreload" href="./assets/js/settings.js?v=85a2ab56f2">
 <link rel="modulepreload" href="./assets/js/sound.js?v=5839438c71">
 <link rel="modulepreload" href="./assets/js/storage.js?v=638f8f3968">
-<link rel="modulepreload" href="./assets/js/ui.js?v=efc0660b03">
+<link rel="modulepreload" href="./assets/js/ui.js?v=dd956e1e03">
 <link rel="modulepreload" href="./assets/js/util.js?v=49b725b52d">
-<script type="module" src="./assets/js/main.js?v=7c88f521e5"></script>
+<script type="module" src="./assets/js/main.js?v=fb25c253a4"></script>
 <!-- /build:assets -->
 </head>
 <body>
@@ -63,6 +65,13 @@
           <span class="dot"></span><span id="statusText">Not set up</span>
         </div>
         <div class="controls">
+          <div class="picker">
+            <button type="button" class="icon-btn picker-btn" id="pickerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="pickerMenu" title="Change market">
+              <span class="flag" id="pickerFlag" aria-hidden="true"></span><span id="pickerCode"></span>
+              <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <ul class="picker-menu" id="pickerMenu" aria-label="Market" hidden></ul>
+          </div>
           <button class="icon-btn" id="fsBtn" aria-label="Full screen" title="Full screen">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
           </button>
@@ -77,6 +86,11 @@
         <div class="total" id="total">€0.00</div>
         <div class="count" id="count"><strong>0</strong> loans issued</div>
       </section>
+      <figure class="qr" id="qr" hidden>
+        <svg id="qrSvg" role="img" aria-label="QR code with this display’s setup link" shape-rendering="crispEdges"></svg>
+        <figcaption>Scan to open this display</figcaption>
+        <button type="button" class="qr-copy" id="qrCopyBtn">Copy link</button>
+      </figure>
     </main>
 
     <div class="side">
@@ -85,11 +99,6 @@
         <p class="sub" id="rollDate"></p>
         <ol id="rollList"></ol>
       </aside>
-      <figure class="qr" id="qr" hidden>
-        <svg id="qrSvg" role="img" aria-label="QR code with this display’s setup link" shape-rendering="crispEdges"></svg>
-        <figcaption>Scan to open this display</figcaption>
-        <button type="button" class="qr-copy" id="qrCopyBtn">Copy link</button>
-      </figure>
     </div>
   </div>
 
@@ -114,10 +123,7 @@
 
       <label class="field">
         <span>ntfy topic</span>
-        <div class="row">
-          <input type="text" name="topic" autocomplete="off" spellcheck="false" placeholder="e.g. kaching-x7f2q9…">
-          <button type="button" class="btn" id="genBtn">Generate</button>
-        </div>
+        <input type="text" name="topic" autocomplete="off" spellcheck="false" placeholder="e.g. kaching-x7f2q9…">
         <p class="hint">Keep it long and random. Anyone who knows the topic can see your loans and send fake ones.</p>
       </label>
 
@@ -125,12 +131,6 @@
         <span>Market</span>
         <select name="market"></select>
         <p class="hint">This screen only counts loans from this market.</p>
-      </label>
-
-      <label class="field">
-        <span>Markets and rates</span>
-        <textarea name="markets" rows="8" spellcheck="false"></textarea>
-        <p class="hint">One per line: market, currency, rate to EUR. <code>PL PLN 0.23</code> means 100 PLN counts as €23 in the total.</p>
       </label>
 
       <div class="two">

@@ -24,7 +24,7 @@ ntfy.sh is a free public pub/sub service. A topic is just a name in the URL (`ht
 
 ### 1. Pick a topic
 
-Open the page, tap **Start display**, open **Settings** (gear icon) and click **Generate**. Pick the screen's **Market**, copy the webhook URL it shows, then **Save**.
+Open the page, tap **Start display**, open **Settings** (gear icon) and type a topic name. Pick the screen's **Market**, copy the webhook URL it shows, then **Save**.
 
 Use a long, random topic name. Anyone who knows it can read the sales stream and post fake sales.
 
@@ -67,7 +67,6 @@ All settings can be passed in the URL, so one link sets up any screen. URL value
 | Parameter | Default | Meaning |
 | --- | --- | --- |
 | `topic` | (none) | ntfy topic to listen to. Required. |
-| `markets` | see [Markets](#markets-and-currencies) | Market list as `market:currency:rate`, comma-separated, e.g. `PL:PLN:0.23,CZ:CZK:0.04`. |
 | `market` | `PL` | The market this screen shows. Only sales with this `market` are counted. Must be in the list. |
 | `big` | `4000` | Sales worth at least this many euros (after converting with the market rate) get a bigger celebration and sound. |
 | `sound` | on | `sound=0` mutes the display. |
@@ -89,13 +88,13 @@ Each market maps to a local currency and a rate to EUR:
 
 `PL PLN 0.23` means 100 PLN counts as €23 in the total. The market code must match what the PostHog event sends (we use `UK`, not the ISO code `GB`).
 
-These are the built-in defaults. Edit the list in **Settings → Markets and rates** (one per line, `PL PLN 0.23`) or with the `markets` URL parameter. To add a country, add a line, e.g. `NO NOK 0.085`; it then appears in the **Market** dropdown.
+The list and rates live in the code (`defaults.markets` in `public/assets/js/config.js`) and can't be changed in Settings or the URL. To add a country or change a rate, edit that list and deploy; a new market then appears in both market dropdowns.
 
-**Each screen shows one market,** with its flag next to the "Today" label. Pick it in **Settings → Market** or with `?market=PL`. Markets you add yourself show no flag until one is added in `public/assets/js/flags.js`. All markets can post to the same ntfy topic; a screen ignores sales from other markets. Changing the market starts a fresh day and re-reads today's sales for the new market from ntfy.
+**Each screen shows one market,** with its flag next to the "Today" label. Pick it with the flag dropdown in the top bar (next to the gear icon), in **Settings → Market**, or with `?market=PL`. Markets you add show no flag until one is added in `public/assets/js/flags.js`. All markets can post to the same ntfy topic; a screen ignores sales from other markets. Changing the market starts a fresh day and re-reads today's sales for the new market from ntfy.
 
 - Each sale is shown in its local currency with its local symbol, in whole units (e.g. `+199 zł`, `+£50`). The celebration also shows the EUR value in large type.
 - The daily total and the big-sale threshold are in EUR.
-- Rates are fixed numbers you set by hand. They are not fetched live. Update them now and then.
+- Rates are fixed numbers set by hand in the code. They are not fetched live. Update them now and then.
 - Changing a rate only affects new sales. Sales already counted today keep the rate they were counted with.
 
 ## Message format
@@ -136,12 +135,12 @@ It prints a free `https://….trycloudflare.com` URL (no account needed) that se
 ## Behaviour notes
 
 - **Sound needs one tap.** Browsers block audio until the page is clicked, which is why the page starts with a **Start display** button.
-- **Totals reset at midnight in the market's time zone** (e.g. Warsaw time for PL), whatever the screen's own clock says. The till roll shows times in that zone too. Markets you add yourself use the screen's time zone until one is added in `public/assets/js/clock.js`.
+- **Totals reset at midnight in the market's time zone** (e.g. Warsaw time for PL), whatever the screen's own clock says. The till roll shows times in that zone too. Markets you add use the screen's time zone until one is added in `public/assets/js/clock.js`.
 - **Reloads don't lose sales.** On connect, the page asks ntfy for everything since the last message it saw, or since midnight. ntfy.sh keeps messages for about 12 hours, so a screen that was off longer than that will miss some. Missed sales are counted silently, without a celebration.
 - **State is per browser.** Totals and settings live in `localStorage` on each screen. Two screens count independently.
 - **Changing the topic starts a fresh day,** whether you change it in Settings or open a link with a different `?topic=`. Sales from today on the new topic are pulled in again from ntfy.
 - **Screen stays awake** where the browser supports the Wake Lock API.
-- **Setup QR code.** The bottom-right corner shows a QR code with this screen's full setup link (topic, market, big-sale threshold, sound, and the markets list when it differs from the defaults). Scan it with a phone or tablet to open an identical display, or use the **Copy link** button under it (shown while you move the mouse or tap, hidden when idle). It updates when you save settings and is hidden until a topic is set. Anyone who can see the screen can scan it and get the topic.
+- **Setup QR code.** The bottom-left corner shows a QR code with this screen's full setup link (topic, market, big-sale threshold and sound). Scan it with a phone or tablet to open an identical display, or use the **Copy link** button under it (shown while you move the mouse or tap, hidden when idle). It updates when you save settings and is hidden until a topic is set. Anyone who can see the screen can scan it and get the topic.
 
 ## Limitations
 

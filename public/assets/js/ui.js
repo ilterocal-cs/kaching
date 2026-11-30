@@ -18,6 +18,10 @@ export function renderTotals() {
   const flag = flagSvg(cfg.market);
   if ($("flag").dataset.market !== cfg.market) { $("flag").innerHTML = flag; $("flag").dataset.market = cfg.market; }
   $("flag").hidden = !flag;
+  // Market picker button in the top bar (picker.js).
+  $("pickerFlag").innerHTML = flag;
+  $("pickerFlag").hidden = !flag;
+  $("pickerCode").textContent = cfg.market;
   totalEl.textContent = fmt(shownTotal);
   countEl.innerHTML = `<strong>${shownCount}</strong> ${shownCount === 1 ? "loan issued" : "loans issued"}`;
 }

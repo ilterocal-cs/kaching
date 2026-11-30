@@ -33,7 +33,7 @@ One ES module per job; each file starts with a comment saying what it does. `mai
 
 Shared state: `cfg` (config.js) and `day` (day.js) are exported `let` live bindings. Importers can read and mutate their fields but must replace them only via `setCfg()` / `setDay()`. The shown (animated) total lives privately in `ui.js`.
 
-Dependency direction (no cycles): `util`, `storage`, `qr`, `flags` → `config` → `clock` → `day` → `sales`, `ui`, `sound`, `coins` → `celebrate` → `ledger` → `ntfy` → `settings` → `screen` → `main`. Keep it acyclic: modules with top-level code (`config`, `day`, `ui`) must not import modules that import them.
+Dependency direction (no cycles): `util`, `storage`, `qr`, `flags` → `config` → `clock` → `day` → `sales`, `ui`, `sound`, `coins` → `celebrate` → `ledger` → `ntfy` → `settings`, `picker` → `screen` → `main`. Keep it acyclic: modules with top-level code (`config`, `day`, `ui`) must not import modules that import them.
 
 ## Key behaviours
 
@@ -62,9 +62,9 @@ Dependency direction (no cycles): `util`, `storage`, `qr`, `flags` → `config` 
 
 - `cfg.markets` is `{ PL: { currency: "PLN", rate: 0.23 }, ... }`. Rate means `local * rate = EUR`. EUR markets (FI, EE, ES) use rate 1.
 - Market codes follow what PostHog sends: `UK`, not ISO `GB`.
-- Saved settings replace the whole `markets` object, so changing `defaults.markets` doesn't reach screens that already saved settings.
-- Text form (settings textarea and `?markets=`): items `PL PLN 0.23` or `PL:PLN:0.23`, separated by newlines, `;`, or a comma followed by a letter (so `0,23` still works as a rate).
-- `cfg.market` is the screen's selected market (settings dropdown or `?market=`). It must be a key of `cfg.markets`; it falls back to the first key.
+- Markets and rates are hidden config: `cfg.markets` is always `defaults.markets` from `config.js`. They aren't editable in Settings or the URL, and saved settings never override them, so editing `defaults.markets` reaches every screen on the next load.
+- `cfg.market` is the screen's selected market (top-bar flag picker, settings dropdown or `?market=`). It must be a key of `cfg.markets`; it falls back to the first key.
+- **Market picker** (`picker.js`): a flag button next to the settings gear opens a list of all markets with flags; picking one does the same as changing the market in Settings (`setCfg`, `startFreshDay`, `renderTotals`, `renderQr`, `setPhoto`, `connect`). The button's flag and code are drawn by `renderTotals()` in `ui.js`. It fades out with the other controls when idle.
 - Changing the market resets the day (`day.market` differs) with no `lastId`, so `connect()` replays the stream from midnight and counts today's sales for the new market.
 - Rates are fixed and hand-set. Changing them does not recalculate sales already counted today (each sale stores its own `eur`).
 - The total, the big-sale threshold (`cfg.big`) and the "≈ €" hint on the celebration are in EUR. Individual sales display in their local currency. All amounts are whole units (no cents) with local symbols placed the local way (`fmt` in `util.js`: `€2,000`, `2,000 zł`); currencies without a `SYMBOLS` entry fall back to Intl's formatting. In the pop-up, letters stay on one tab (`zł`), and for non-euro markets the `≈ €` value shows large under the title.
@@ -103,8 +103,8 @@ Keys `kaching.cfg.v2` (shape: `defaults` in `config.js`) and `kaching.day.v2` (s
 - Fonts: Big Shoulders Display for numbers and headings, Instrument Sans for text.
 - `prefers-reduced-motion`: no tab animation, no coins, no pulse.
 - Layout collapses to one column under 760 px.
-- Right column (`.side`) = till roll + setup QR code at the bottom right. The roll shrinks (`min-height: 0`) so it never covers the QR.
-- The QR code is generated in-page on purpose: never use a CDN library or an online QR API, because the URL contains the topic. `setupUrl()` includes `topic`, `market`, `big`, `sound=0` when muted, and `markets` only when it differs from `defaults.markets`. Call `renderQr()` whenever `cfg` changes. The QR is 192–300 px wide (`clamp(192px, 16vw, 300px)`) so it scans from a distance. The **Copy link** button under it copies `setupUrl()` (falls back to `prompt()` without clipboard access) and, like the other controls, fades out when idle. Dark modules on paper background in both themes (scanners need dark-on-light).
+- Right column (`.side`) = till roll. The setup QR code sits at the bottom left, under the total in `.main`.
+- The QR code is generated in-page on purpose: never use a CDN library or an online QR API, because the URL contains the topic. `setupUrl()` includes `topic`, `market`, `big` and `sound=0` when muted. Call `renderQr()` whenever `cfg` changes. The QR is 192–300 px wide (`clamp(192px, 16vw, 300px)`) so it scans from a distance. The **Copy link** button under it copies `setupUrl()` (falls back to `prompt()` without clipboard access) and, like the other controls, fades out when idle. Dark modules on paper background in both themes (scanners need dark-on-light).
 - The main screen is meant to be read from across a room: big type, minimal text, controls hidden when idle.
 - Copy: sentence case, plain words, typographic apostrophes (’) in visible text.
 - Visible wording is about loans, not sales: "loans issued", "New loan", "Big loan!", "Test loan", "Play a test loan". Code identifiers (`sale`, `parseSale`, `day.sales`) keep the old names.

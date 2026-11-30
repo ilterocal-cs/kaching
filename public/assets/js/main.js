@@ -6,6 +6,7 @@ import { audio } from "./sound.js";
 import { rollover } from "./ledger.js";
 import { connect } from "./ntfy.js";
 import { openSettings } from "./settings.js";
+import "./picker.js";
 import { keepAwake, wake } from "./screen.js";
 
 setInterval(rollover, 30000);

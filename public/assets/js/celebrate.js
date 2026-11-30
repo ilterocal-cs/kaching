@@ -12,7 +12,7 @@ const PHOTOS = { PL: "pl-celebrate.jpg", SE: "se-celebrate.jpg", FI: "fi-celebra
 const photoUrl = (market) => PHOTOS[market] ? `./assets/img/${PHOTOS[market]}` : "";
 
 // Point the photo at the current market's image (also preloads it, since the overlay is invisible).
-function setPhoto() {
+export function setPhoto() {
   const url = photoUrl(cfg.market);
   if (url && photo.getAttribute("src") !== url) photo.src = url;
   photo.hidden = !url;

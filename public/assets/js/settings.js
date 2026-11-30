@@ -1,9 +1,9 @@
-// Settings dialog: topic, market, rates, big-sale threshold, sound, test sale and reset.
+// Settings dialog: topic, market, big-sale threshold, sound, test sale and reset.
 import { $ } from "./util.js";
-import { cfg, defaults, TOPIC_RE, parseMarkets, marketsToText, setCfg } from "./config.js";
+import { cfg, defaults, TOPIC_RE, setCfg } from "./config.js";
 import { renderTotals, renderQr } from "./ui.js";
 import { resetToday, startFreshDay } from "./ledger.js";
-import { enqueue } from "./celebrate.js";
+import { enqueue, setPhoto } from "./celebrate.js";
 import { audio } from "./sound.js";
 import { connect } from "./ntfy.js";
 
@@ -34,29 +34,22 @@ if (!nativeDialog) addEventListener("keydown", (e) => { if (e.key === "Escape" &
 
 export const isSettingsOpen = () => dlg.hasAttribute("open");
 
-function randomTopic() {
-  const abc = "abcdefghijkmnpqrstuvwxyz23456789";
-  const bytes = crypto.getRandomValues(new Uint8Array(20));
-  return "kaching-" + [...bytes].map((b) => abc[b % abc.length]).join("");
-}
-
 function updateHook() {
   const t = form.topic.value.trim();
   $("hookUrl").textContent = TOPIC_RE.test(t) ? `https://ntfy.sh/${t}` : "Set a topic first";
 }
 
-// Fills the market dropdown from a markets object, keeping the selection if it still exists.
-function fillMarketSelect(markets, selected) {
+// Fills the market dropdown from the markets in the code.
+function fillMarketSelect(selected) {
   const sel = form.market;
   sel.innerHTML = "";
-  Object.entries(markets).forEach(([m, v]) => sel.add(new Option(`${m} (${v.currency})`, m)));
-  sel.value = markets[selected] ? selected : Object.keys(markets)[0];
+  Object.entries(cfg.markets).forEach(([m, v]) => sel.add(new Option(`${m} (${v.currency})`, m)));
+  sel.value = cfg.markets[selected] ? selected : Object.keys(cfg.markets)[0];
 }
 
 export function openSettings() {
   form.topic.value = cfg.topic;
-  form.markets.value = marketsToText(cfg.markets, "\n");
-  fillMarketSelect(cfg.markets, cfg.market);
+  fillMarketSelect(cfg.market);
   form.big.value = cfg.big;
   form.sound.checked = cfg.sound;
   $("formError").textContent = "";
@@ -65,11 +58,6 @@ export function openSettings() {
 }
 
 form.topic.addEventListener("input", updateHook);
-form.markets.addEventListener("input", () => {
-  const r = parseMarkets(form.markets.value);
-  if (r.markets) fillMarketSelect(r.markets, form.market.value);
-});
-$("genBtn").addEventListener("click", () => { form.topic.value = randomTopic(); updateHook(); });
 $("copyBtn").addEventListener("click", async () => {
   const t = $("hookUrl").textContent;
   if (!t.startsWith("https://")) return;
@@ -92,21 +80,20 @@ form.addEventListener("submit", (e) => {
   e.preventDefault();
   const topic = form.topic.value.trim();
   if (!TOPIC_RE.test(topic)) { $("formError").textContent = "Use 1–64 letters, numbers, dashes or underscores for the topic."; return; }
-  const parsed = parseMarkets(form.markets.value);
-  if (parsed.error) { $("formError").textContent = parsed.error; return; }
   const market = form.market.value;
-  if (!parsed.markets[market]) { $("formError").textContent = "Pick a market from the list."; return; }
+  if (!cfg.markets[market]) { $("formError").textContent = "Pick a market from the list."; return; }
   const changedStream = topic !== cfg.topic || market !== cfg.market;
   setCfg({
     topic,
     market,
-    markets: parsed.markets,
+    markets: cfg.markets,
     big: isFinite(+form.big.value) && form.big.value !== "" ? +form.big.value : defaults.big,
     sound: form.sound.checked
   });
   if (changedStream) startFreshDay();
   renderTotals();
   renderQr();
+  setPhoto();
   closeDlg();
   connect();
 });
