@@ -24,6 +24,9 @@ let running = false;
 
 export const isCelebrating = () => running;
 
+// Drops waiting celebrations (e.g. from the previous market). The one playing finishes.
+export const clearQueue = () => { queue.length = 0; };
+
 // s: { amount, currency, eur, label, drawdown?, test?, total?, count? }. Test sales never touch totals.
 export function enqueue(s) {
   queue.push(s);

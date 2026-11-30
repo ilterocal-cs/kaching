@@ -48,7 +48,7 @@ Dependency direction (no cycles): `util`, `storage`, `qr`, `flags`, `dialog` →
 - On error the stream is closed and `connect` is retried after 4 s with the latest `lastId`. Don't rely on EventSource's built-in reconnect, which would reuse the old `since`.
 - Deduplication: `day.ids` holds seen message IDs (capped at 3000). Always check it before counting.
 - Messages with `time` before the market's midnight only advance `lastId`; they are not counted.
-- **Live vs backfill:** a message is "live" if `m.time >= pageStart - 2`. Live sales are queued for a celebration; backfilled ones update totals and the roll silently.
+- **Live vs backfill:** a message is "live" if `m.time >= liveFrom - 2`. `liveFrom` (ledger.js) is the page load time and moves to "now" in `startFreshDay()`, because a fresh day replays from midnight with empty `ids`; without that, switching markets and back would celebrate loans again. `startFreshDay()` also drops queued celebrations (`clearQueue()`). Reconnects after an error keep `liveFrom`, so loans sent during an outage still celebrate. Live sales are queued for a celebration; backfilled ones update totals and the roll silently.
 
 ### Parsing (`parseSale`)
 

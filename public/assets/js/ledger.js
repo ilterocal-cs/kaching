@@ -3,9 +3,12 @@
 import { day, setDay, freshDay, saveDay, todayKey, startOfDay } from "./day.js";
 import { parseSale } from "./sales.js";
 import { renderTotals, renderRoll, animateTotalTo, resetShown } from "./ui.js";
-import { enqueue, isCelebrating } from "./celebrate.js";
+import { enqueue, isCelebrating, clearQueue } from "./celebrate.js";
 
-const pageStart = Date.now() / 1000;
+// Messages sent from this moment on are live and get celebrated; earlier ones are
+// backfill. Moves forward when a fresh day replays the stream from midnight, so a
+// replay never celebrates loans again.
+let liveFrom = Date.now() / 1000;
 
 // At local midnight: zero the totals but keep lastId so the stream isn't replayed.
 export function rollover() {
@@ -29,6 +32,8 @@ export function resetToday() {
 
 // New topic or market: start empty; the next connect() replays today from midnight.
 export function startFreshDay() {
+  liveFrom = Date.now() / 1000;
+  clearQueue();
   setDay(freshDay());
   resetShown();
   renderRoll(false);
@@ -52,7 +57,7 @@ export function recordMessage(m) {
   day.sales = day.sales.slice(0, 60);
   saveDay();
 
-  const live = m.time >= pageStart - 2;
+  const live = m.time >= liveFrom - 2;
   if (live) {
     enqueue({ ...sale, total: day.total, count: day.count });
   } else {

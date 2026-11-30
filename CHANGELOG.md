@@ -26,6 +26,9 @@ Each entry describes what changed for people using or running the display.
 - Test loans are worth a random €1,000–10,000 in the market's currency.
 - Markets and EUR rates are fixed in code and no longer editable in Settings or the URL.
 
+### Fixed
+- Switching to another market and back no longer replays loans that were already celebrated.
+
 ### Removed
 - Denmark, United Kingdom, Spain and Czechia markets, until PostHog sends their loans. Screens set to one of them switch to Poland.
 - Market and sound options in Settings. Use the flag picker and the speaker button in the top bar.
