@@ -143,7 +143,7 @@ It prints a free `https://….trycloudflare.com` URL (no account needed) that se
 - The topic is security by obscurity. Anyone with the name can read or post.
 - ntfy.sh's free tier has rate limits for anonymous use. Fine for normal sales volume; for very high volume, use an ntfy account or self-host ntfy.
 - The daily total is what this screen has seen, not an authoritative figure from PostHog.
-- Only new loans from users who haven’t rejected PostHog consent are counted, because the data comes from PostHog events. Drawdowns aren’t included. The screen shows a note about this at the bottom.
+- Only loans (new loans and drawdowns) from users who haven’t rejected PostHog consent are counted, because the data comes from PostHog events. The screen shows a note about this at the bottom.
 - The EUR total is an estimate based on the fixed rates in the code, not real exchange rates.
 
 A Cloudflare Worker could later replace ntfy to verify a webhook secret and fetch authoritative totals from the PostHog API without exposing an API key.

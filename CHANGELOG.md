@@ -13,6 +13,7 @@ Each entry describes what changed for people using or running the display.
 - Celebration photo under the register tabs on every new loan, per market: Poland, Sweden, Finland, Estonia and Denmark.
 
 ### Changed
+- Drawdowns are now counted too; the note at the bottom of the screen no longer says they’re excluded.
 - The till roll scrolls (no visible scrollbar) and shows the last 60 loans instead of 30.
 - The main label reads “Issued amount (30.11.2026)” (today’s date in the market’s time zone) with the market’s flag, instead of “Today · PL”, in slightly smaller type.
 - The settings dialog is titled “Settings”.
