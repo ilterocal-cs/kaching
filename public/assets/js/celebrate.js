@@ -5,7 +5,19 @@ import { animateTotalTo, renderRoll, syncTotals } from "./ui.js";
 import { kaching } from "./sound.js";
 import { coinBurst } from "./coins.js";
 
-const burst = $("burst"), windowEl = $("window"), burstLabel = $("burstLabel");
+const burst = $("burst"), windowEl = $("window"), burstLabel = $("burstLabel"), photo = $("burstPhoto");
+
+// Celebration photo per market, shown under the tabs. Markets without one show no photo.
+const PHOTOS = { PL: "pl-celebrate.jpg", SE: "se-celebrate.jpg" };
+const photoUrl = (market) => PHOTOS[market] ? `./assets/img/${PHOTOS[market]}` : "";
+
+// Point the photo at the current market's image (also preloads it, since the overlay is invisible).
+function setPhoto() {
+  const url = photoUrl(cfg.market);
+  if (url && photo.getAttribute("src") !== url) photo.src = url;
+  photo.hidden = !url;
+}
+setPhoto();
 
 const queue = [];
 let running = false;
@@ -56,6 +68,7 @@ async function celebrate(s, hold) {
     eur.textContent = `≈ ${fmt(s.eur)}`;
     burstLabel.appendChild(eur);
   }
+  setPhoto();
   void windowEl.offsetWidth;
   burst.classList.add("on");
   kaching(big);
