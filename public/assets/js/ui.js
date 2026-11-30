@@ -18,7 +18,7 @@ export function renderTotals() {
   const flag = flagSvg(cfg.market);
   if ($("flag").dataset.market !== cfg.market) { $("flag").innerHTML = flag; $("flag").dataset.market = cfg.market; }
   $("flag").hidden = !flag;
-  totalEl.textContent = fmt(shownTotal, null, true);
+  totalEl.textContent = fmt(shownTotal);
   countEl.innerHTML = `<strong>${shownCount}</strong> ${shownCount === 1 ? "loan issued" : "loans issued"}`;
 }
 
@@ -63,7 +63,7 @@ export function renderRoll(freshFirst) {
     const l = document.createElement("span"); l.className = "label";
     l.textContent = s.label || "";
     const a = document.createElement("span"); a.className = "amt" + (s.amount < 0 ? " neg" : "");
-    a.textContent = (s.amount >= 0 ? "+" : "") + fmt(s.amount, s.currency, true);
+    a.textContent = (s.amount >= 0 ? "+" : "") + fmt(s.amount, s.currency);
     li.append(t, l, a);
     rollList.appendChild(li);
   });

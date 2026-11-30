@@ -93,7 +93,7 @@ These are the built-in defaults. Edit the list in **Settings → Markets and rat
 
 **Each screen shows one market,** with its flag next to the "Today" label. Pick it in **Settings → Market** or with `?market=PL`. Markets you add yourself show no flag until one is added in `public/assets/js/flags.js`. All markets can post to the same ntfy topic; a screen ignores sales from other markets. Changing the market starts a fresh day and re-reads today's sales for the new market from ntfy.
 
-- Each sale is shown in its local currency (e.g. `+199,00 zł`). The celebration also shows the EUR value.
+- Each sale is shown in its local currency with its local symbol, in whole units (e.g. `+199 zł`, `+£50`). The celebration also shows the EUR value in large type.
 - The daily total and the big-sale threshold are in EUR.
 - Rates are fixed numbers you set by hand. They are not fetched live. Update them now and then.
 - Changing a rate only affects new sales. Sales already counted today keep the rate they were counted with.

@@ -67,8 +67,8 @@ Dependency direction (no cycles): `util`, `storage`, `qr`, `flags` → `config` 
 - `cfg.market` is the screen's selected market (settings dropdown or `?market=`). It must be a key of `cfg.markets`; it falls back to the first key.
 - Changing the market resets the day (`day.market` differs) with no `lastId`, so `connect()` replays the stream from midnight and counts today's sales for the new market.
 - Rates are fixed and hand-set. Changing them does not recalculate sales already counted today (each sale stores its own `eur`).
-- The total, the big-sale threshold (`cfg.big`) and the "≈ €" hint on the celebration are in EUR. Individual sales display in their local currency.
-- The main screen label reads `Today · <market>` with the market's flag before it (`flags.js`). Flags are inline SVG on purpose: no image files, and flag emoji don't render on Windows or many TV browsers. A market without a flag entry just shows no flag; when adding a default market, add its flag and its time zone (`ZONES` in `clock.js`) too.
+- The total, the big-sale threshold (`cfg.big`) and the "≈ €" hint on the celebration are in EUR. Individual sales display in their local currency. All amounts are whole units (no cents) with local symbols placed the local way (`fmt` in `util.js`: `€2,000`, `2,000 zł`); currencies without a `SYMBOLS` entry fall back to Intl's formatting. In the pop-up, letters stay on one tab (`zł`), and for non-euro markets the `≈ €` value shows large under the title.
+- The main screen label reads `Today · <market>` with the market's flag before it (`flags.js`). Flags are inline SVG on purpose: no image files, and flag emoji don't render on Windows or many TV browsers. A market without a flag entry just shows no flag; when adding a default market, add its flag, its time zone (`ZONES` in `clock.js`) and, for a new currency, its symbol (`SYMBOLS` in `util.js`) too.
 
 ### Celebration queue
 

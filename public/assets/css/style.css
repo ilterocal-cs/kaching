@@ -180,6 +180,11 @@ body.idle .qr-copy { opacity: 0; pointer-events: none; }
   opacity: 0; transition: opacity .4s .5s;
 }
 .burst.on .burst-label { opacity: 1; }
+.burst-eur {
+  display: block; margin-top: .1em; line-height: 1;
+  font-family: var(--display); font-weight: 800; color: var(--brass);
+  font-size: 56px; font-size: clamp(36px, 5.5vw, 100px);
+}
 canvas#coins { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 21; }
 
 /* ---------- start gate ---------- */

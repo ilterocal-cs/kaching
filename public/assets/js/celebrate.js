@@ -38,7 +38,8 @@ async function celebrate(s, hold) {
   const text = (s.amount >= 0 ? "+" : "") + fmt(s.amount, s.currency);
   windowEl.innerHTML = "";
   windowEl.setAttribute("aria-label", text);
-  [...text].forEach((ch, i) => {
+  // One tab per digit or sign; letters stay together so "zł" or "Kč" is a single tab.
+  text.match(/\p{L}+|[\s\S]/gu).forEach((ch, i) => {
     const t = document.createElement("span");
     t.className = "tab" + (/\s/.test(ch) ? " gap" : /[\d]/.test(ch) ? "" : " sym");
     t.textContent = /\s/.test(ch) ? "" : ch;
@@ -47,8 +48,14 @@ async function celebrate(s, hold) {
     windowEl.appendChild(t);
   });
   const title = s.test ? "Test loan" : (s.label || (big ? "Big loan!" : "New loan"));
-  const inEur = s.currency !== BASE ? `≈ ${fmt(s.eur)}` : "";
-  burstLabel.textContent = [title, inEur].filter(Boolean).join(" · ");
+  // Title on one line; for non-euro markets the euro value underneath, large.
+  burstLabel.textContent = title;
+  if (s.currency !== BASE) {
+    const eur = document.createElement("span");
+    eur.className = "burst-eur";
+    eur.textContent = `≈ ${fmt(s.eur)}`;
+    burstLabel.appendChild(eur);
+  }
   void windowEl.offsetWidth;
   burst.classList.add("on");
   kaching(big);
