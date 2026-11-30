@@ -6,7 +6,7 @@ Context for working on this repository. See `README.md` for the user-facing setu
 
 An office "ka-ching" sales display. A static page (`public/index.html` + `public/assets/`) subscribes to an ntfy.sh topic and, for every sale message, plays a synthesized cash-register sound, animates the amount in register pop-up tabs, and bursts coins on a canvas. Between sales it shows today's total in EUR, sale count and a till roll of recent sales.
 
-Currently live for one market, Poland (PLN). Defaults already include PL, SE, DK, FI, EE, UK, ES and CZ (see `defaults.markets` and the README table; keep them in sync). It is designed to become multi-country: each market maps to a currency and a fixed rate to EUR, and totals are summed in EUR.
+Currently live for one market, Poland (PLN). Enabled markets are PL, SE, FI and EE (see `defaults.markets` and the README table; keep them in sync). DK, UK, ES and CZ are commented out in `defaults.markets` until the PostHog integration sends them; their flags, zones and the DK photo stay in place. It is designed to become multi-country: each market maps to a currency and a fixed rate to EUR, and totals are summed in EUR.
 
 The PostHog sale event `loan_issued` sends only `amount` (local currency) and `market` (e.g. `PL`).
 
@@ -64,15 +64,15 @@ Dependency direction (no cycles): `util`, `storage`, `qr`, `flags`, `dialog` →
 
 ### Markets
 
-- `cfg.markets` is `{ PL: { currency: "PLN", rate: 0.23 }, ... }`. Rate means `local * rate = EUR`. EUR markets (FI, EE, ES) use rate 1.
+- `cfg.markets` is `{ PL: { currency: "PLN", rate: 0.23 }, ... }`. Rate means `local * rate = EUR`. EUR markets (FI, EE) use rate 1.
 - Market codes follow what PostHog sends: `UK`, not ISO `GB`.
 - Markets and rates are hidden config: `cfg.markets` is always `defaults.markets` from `config.js`. They aren't editable in Settings or the URL, and saved settings never override them, so editing `defaults.markets` reaches every screen on the next load.
-- `cfg.market` is the screen's selected market (top-bar flag picker, settings dropdown or `?market=`). It must be a key of `cfg.markets`; it falls back to the first key.
-- **Market picker** (`picker.js`): a flag button next to the settings gear opens a list of all markets with flags; picking one does the same as changing the market in Settings (`setCfg`, `startFreshDay`, `renderTotals`, `renderQr`, `setPhoto`, `connect`). The button's flag and code are drawn by `renderTotals()` in `ui.js`. It fades out with the other controls when idle.
+- `cfg.market` is the screen's selected market (top-bar flag picker or `?market=`; Settings has no market field). It must be a key of `cfg.markets`; it falls back to the first key.
+- **Market picker** (`picker.js`): a flag button next to the settings gear opens a list of all markets with flags; picking one calls `setCfg`, `startFreshDay`, `renderTotals`, `renderQr`, `setPhoto`, `connect`. The button's flag and code are drawn by `renderTotals()` in `ui.js`. It fades out with the other controls when idle.
 - Changing the market resets the day (`day.market` differs) with no `lastId`, so `connect()` replays the stream from midnight and counts today's sales for the new market.
 - Rates are fixed and hand-set. Changing them does not recalculate sales already counted today (each sale stores its own `eur`).
 - The total, the big-sale threshold (`cfg.big`) and the "≈ €" hint on the celebration are in EUR. Individual sales display in their local currency. All amounts are whole units (no cents) with local symbols placed the local way (`fmt` in `util.js`: `€2,000`, `2,000 zł`); currencies without a `SYMBOLS` entry fall back to Intl's formatting. In the pop-up, letters stay on one tab (`zł`), and for non-euro markets the `≈ €` value shows large under the title.
-- The main screen label reads `Today · <market>` with the market's flag before it (`flags.js`). Flags are inline SVG on purpose: no image files, and flag emoji don't render on Windows or many TV browsers. A market without a flag entry just shows no flag; when adding a default market, add its flag, its time zone (`ZONES` in `clock.js`) and, for a new currency, its symbol (`SYMBOLS` in `util.js`) too.
+- The main screen label reads `Issued amount (DD.MM.YYYY)` (the counted day from `day.key`, e.g. `30.11.2026`) with the market’s flag (`flags.js`) before it and no market code. Flags are inline SVG on purpose: no image files, and flag emoji don't render on Windows or many TV browsers. A market without a flag entry just shows no flag; when adding a default market, add its flag, its time zone (`ZONES` in `clock.js`) and, for a new currency, its symbol (`SYMBOLS` in `util.js`) too.
 
 ### Celebration queue
 
@@ -86,7 +86,7 @@ Dependency direction (no cycles): `util`, `storage`, `qr`, `flags`, `dialog` →
 ### Sound
 
 - Browsers block audio until a user gesture. The start gate's click calls `audio()` to create and resume the `AudioContext`. Keep that gate.
-- The speaker button in the top bar (`mute.js`, `#soundBtn`) toggles `cfg.sound`, which is saved in `localStorage` like the Settings checkbox; turning it on also calls `audio()`. Call `renderSoundBtn()` after anything else changes `cfg.sound`. It fades out with the other controls when idle.
+- The speaker button in the top bar (`mute.js`, `#soundBtn`) toggles `cfg.sound`, which is saved in `localStorage`. It is the only sound control (Settings has no sound option); turning it on also calls `audio()`. Call `renderSoundBtn()` after anything else changes `cfg.sound`. It fades out with the other controls when idle.
 - `kaching` = noise burst + falling triangle thunk ("ka") then two inharmonic bell stacks ("ching").
 
 ### Day rollover

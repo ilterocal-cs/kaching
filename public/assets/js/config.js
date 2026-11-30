@@ -11,12 +11,13 @@ export const defaults = {
   markets: {
     PL: { currency: "PLN", rate: 0.23 },
     SE: { currency: "SEK", rate: 0.09 },
-    DK: { currency: "DKK", rate: 0.134 },
     FI: { currency: "EUR", rate: 1 },
-    EE: { currency: "EUR", rate: 1 },
-    UK: { currency: "GBP", rate: 1.17 },
-    ES: { currency: "EUR", rate: 1 },
-    CZ: { currency: "CZK", rate: 0.04 }
+    EE: { currency: "EUR", rate: 1 }
+    // Disabled until PostHog sends their loans:
+    // DK: { currency: "DKK", rate: 0.134 },
+    // UK: { currency: "GBP", rate: 1.17 },
+    // ES: { currency: "EUR", rate: 1 },
+    // CZ: { currency: "CZK", rate: 0.04 }
   },
   big: 4000, sound: true
 };

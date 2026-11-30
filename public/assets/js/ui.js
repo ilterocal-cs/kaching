@@ -15,7 +15,10 @@ let shownTotal = day.total;
 let shownCount = day.count;
 
 export function renderTotals() {
-  $("todayLabel").textContent = `Today · ${cfg.market}`;
+  // The counted day's date in the market's zone (day.key is "Y-M-D"), shown as DD.MM.YYYY.
+  const [y, m, d] = day.key.split("-");
+  const pad = (n) => String(n).padStart(2, "0");
+  $("todayLabel").textContent = `Issued amount (${pad(d)}.${pad(m)}.${y})`;
   const flag = flagSvg(cfg.market);
   if ($("flag").dataset.market !== cfg.market) { $("flag").innerHTML = flag; $("flag").dataset.market = cfg.market; }
   $("flag").hidden = !flag;
@@ -61,7 +64,7 @@ export function renderRoll(freshFirst) {
     return;
   }
   rollList.innerHTML = "";
-  day.sales.slice(0, 30).forEach((s, i) => {
+  day.sales.forEach((s, i) => {
     const li = document.createElement("li");
     if (i === 0 && freshFirst) li.className = "fresh";
     const t = document.createElement("span"); t.className = "time"; t.textContent = fmtTime(s.t);

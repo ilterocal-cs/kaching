@@ -2,7 +2,7 @@
 
 A full-screen sales display for the office. Every time a sale happens on our platform, the screen plays a cash-register "ka-ching", pops the amount up in register-style number tabs, and showers the screen with coins. Between sales it shows the market's flag, today's total in euros, the number of loans issued, and a "till roll" of recent loans.
 
-It currently runs for Poland (PLN), with seven more markets already set up for later. Each market has its own currency and a rate to EUR, and the daily total is summed in EUR.
+It currently runs for Poland (PLN), with Sweden, Finland and Estonia also set up. Each market has its own currency and a rate to EUR, and the daily total is summed in EUR.
 
 It is a static page in `public/`: `index.html` plus plain CSS and JavaScript modules in `public/assets/`. There is no backend, no framework and no dependencies.
 
@@ -24,7 +24,7 @@ ntfy.sh is a free public pub/sub service. A topic is just a name in the URL (`ht
 
 ### 1. Pick a topic
 
-Open the page, tap **Start**, open **Settings** (gear icon) and type a topic name. Pick the screen's **Market**, copy the webhook URL it shows, then **Save**.
+Open the page, tap **Start**, open **Settings** (gear icon) and type a topic name. Copy the webhook URL it shows, then **Save**.
 
 Use a long, random topic name. Anyone who knows it can read the sales stream and post fake sales.
 
@@ -79,18 +79,14 @@ Each market maps to a local currency and a rate to EUR:
 | --- | --- | --- | --- |
 | `PL` | Poland | `PLN` | `0.23` |
 | `SE` | Sweden | `SEK` | `0.09` |
-| `DK` | Denmark | `DKK` | `0.134` |
 | `FI` | Finland | `EUR` | `1` |
 | `EE` | Estonia | `EUR` | `1` |
-| `UK` | United Kingdom | `GBP` | `1.17` |
-| `ES` | Spain | `EUR` | `1` |
-| `CZ` | Czechia | `CZK` | `0.04` |
 
 `PL PLN 0.23` means 100 PLN counts as €23 in the total. The market code must match what the PostHog event sends (we use `UK`, not the ISO code `GB`).
 
-The list and rates live in the code (`defaults.markets` in `public/assets/js/config.js`) and can't be changed in Settings or the URL. To add a country or change a rate, edit that list and deploy; a new market then appears in both market dropdowns.
+The list and rates live in the code (`defaults.markets` in `public/assets/js/config.js`) and can't be changed in Settings or the URL. To add a country or change a rate, edit that list and deploy; a new market then appears in the market picker. Denmark (`DK`), the United Kingdom (`UK`), Spain (`ES`) and Czechia (`CZ`) are commented out there until PostHog sends their loans; uncomment them to enable them.
 
-**Each screen shows one market,** with its flag next to the "Today" label. Pick it with the flag dropdown in the top bar (next to the gear icon), in **Settings → Market**, or with `?market=PL`. Markets you add show no flag until one is added in `public/assets/js/flags.js`. All markets can post to the same ntfy topic; a screen ignores sales from other markets. Changing the market starts a fresh day and re-reads today's sales for the new market from ntfy.
+**Each screen shows one market,** with its flag next to the "Issued amount (30.11.2026)" label (today's date in the market's time zone). Pick it with the flag dropdown in the top bar (next to the gear icon) or with `?market=PL`. Markets you add show no flag until one is added in `public/assets/js/flags.js`. All markets can post to the same ntfy topic; a screen ignores sales from other markets. Changing the market starts a fresh day and re-reads today's sales for the new market from ntfy.
 
 - Each sale is shown in its local currency with its local symbol, in whole units (e.g. `+199 zł`, `+£50`). The celebration also shows the EUR value in large type.
 - The daily total and the big-sale threshold are in EUR.
@@ -147,7 +143,8 @@ It prints a free `https://….trycloudflare.com` URL (no account needed) that se
 - The topic is security by obscurity. Anyone with the name can read or post.
 - ntfy.sh's free tier has rate limits for anonymous use. Fine for normal sales volume; for very high volume, use an ntfy account or self-host ntfy.
 - The daily total is what this screen has seen, not an authoritative figure from PostHog.
-- The EUR total is an estimate based on the fixed rates in Settings, not real exchange rates.
+- Only new loans from users who haven’t rejected PostHog consent are counted, because the data comes from PostHog events. Drawdowns aren’t included. The screen shows a note about this at the bottom.
+- The EUR total is an estimate based on the fixed rates in the code, not real exchange rates.
 
 A Cloudflare Worker could later replace ntfy to verify a webhook secret and fetch authoritative totals from the PostHog API without exposing an API key.
 
@@ -157,8 +154,8 @@ A Cloudflare Worker could later replace ntfy to verify a webhook secret and fetc
 | --- | --- |
 | Status says "Not set up: open settings" | No valid topic. Open Settings or add `?topic=` to the URL. |
 | Status stuck on "Connection lost, retrying…" | Network blocks ntfy.sh, or the topic name has invalid characters (allowed: letters, digits, `-`, `_`). |
-| Sale arrives but no sound | Tap **Start** after loading; check the speaker button in the top bar (or **Sound** in Settings) and the device volume. |
-| Sale arrives but nothing shows | The message's `market` doesn't match the screen's market, or `amount` is missing. Check the PostHog body and **Settings → Market**. |
+| Sale arrives but no sound | Tap **Start** after loading; check the speaker button in the top bar and the device volume. |
+| Sale arrives but nothing shows | The message's `market` doesn't match the screen's market, or `amount` is missing. Check the PostHog body and the flag picker in the top bar. |
 | GitHub Pages 404 | Use `https://ilterocal-cs.github.io/kaching/` (with `/kaching/`). Check the latest run in the repo's **Actions** tab, and that **Settings → Pages → Source** is "GitHub Actions". The repo must be public on a free plan. |
 
 ## Development

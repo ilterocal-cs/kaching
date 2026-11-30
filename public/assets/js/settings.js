@@ -1,13 +1,12 @@
-// Settings dialog: topic, market, big-sale threshold, sound, test sale and reset.
+// Settings dialog: topic, big-sale threshold, test sale and reset.
 import { $ } from "./util.js";
 import { modal } from "./dialog.js";
 import { cfg, defaults, TOPIC_RE, setCfg } from "./config.js";
 import { renderTotals, renderQr } from "./ui.js";
 import { resetToday, startFreshDay } from "./ledger.js";
-import { enqueue, setPhoto } from "./celebrate.js";
+import { enqueue } from "./celebrate.js";
 import { audio } from "./sound.js";
 import { connect } from "./ntfy.js";
-import { renderSoundBtn } from "./mute.js";
 
 const dlg = $("settings"), form = $("form");
 
@@ -18,19 +17,9 @@ function updateHook() {
   $("hookUrl").textContent = TOPIC_RE.test(t) ? `https://ntfy.sh/${t}` : "Set a topic first";
 }
 
-// Fills the market dropdown from the markets in the code.
-function fillMarketSelect(selected) {
-  const sel = form.market;
-  sel.innerHTML = "";
-  Object.entries(cfg.markets).forEach(([m, v]) => sel.add(new Option(`${m} (${v.currency})`, m)));
-  sel.value = cfg.markets[selected] ? selected : Object.keys(cfg.markets)[0];
-}
-
 export function openSettings() {
   form.topic.value = cfg.topic;
-  fillMarketSelect(cfg.market);
   form.big.value = cfg.big;
-  form.sound.checked = cfg.sound;
   $("formError").textContent = "";
   updateHook();
   showDlg();
@@ -59,21 +48,14 @@ form.addEventListener("submit", (e) => {
   e.preventDefault();
   const topic = form.topic.value.trim();
   if (!TOPIC_RE.test(topic)) { $("formError").textContent = "Use 1–64 letters, numbers, dashes or underscores for the topic."; return; }
-  const market = form.market.value;
-  if (!cfg.markets[market]) { $("formError").textContent = "Pick a market from the list."; return; }
-  const changedStream = topic !== cfg.topic || market !== cfg.market;
-  setCfg({
+  const changedStream = topic !== cfg.topic;
+  setCfg(Object.assign({}, cfg, {
     topic,
-    market,
-    markets: cfg.markets,
-    big: isFinite(+form.big.value) && form.big.value !== "" ? +form.big.value : defaults.big,
-    sound: form.sound.checked
-  });
+    big: isFinite(+form.big.value) && form.big.value !== "" ? +form.big.value : defaults.big
+  }));
   if (changedStream) startFreshDay();
   renderTotals();
   renderQr();
-  renderSoundBtn();
-  setPhoto();
   closeDlg();
   connect();
 });

@@ -100,7 +100,7 @@ body.idle { cursor: none; }
 .picker-menu .cur { margin-left: auto; color: #6B6457; font-weight: 400; font-size: 13px; }
 
 .today { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 0; }
-.today-label { font-family: var(--display); font-weight: 600; font-size: 72px; font-size: clamp(32px, 7vw, 130px); color: var(--muted); letter-spacing: .02em; line-height: 1; margin: 0 0 .15em; display: flex; align-items: center; gap: .4em; }
+.today-label { font-family: var(--display); font-weight: 600; font-size: 56px; font-size: clamp(28px, 5vw, 96px); color: var(--muted); letter-spacing: .02em; line-height: 1; margin: 0 0 .15em; display: flex; align-items: center; gap: .4em; }
 .flag { display: inline-flex; height: .8em; border-radius: .08em; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(0,0,0,.25); }
 .flag svg { display: block; height: 100%; width: auto; }
 .flag[hidden] { display: none; }
@@ -112,6 +112,7 @@ body.idle { cursor: none; }
   white-space: nowrap;
 }
 .count { margin-top: .6em; font-size: 18px; font-size: clamp(16px, 1.8vw, 30px); color: var(--text); }
+.note { margin: 0; font-size: 13px; font-size: clamp(12px, 1vw, 16px); color: var(--muted); }
 .count strong { font-family: var(--display); font-weight: 800; font-size: 1.4em; color: var(--brass-hi); margin-right: .15em; }
 
 /* ---------- receipt roll ---------- */
@@ -132,7 +133,13 @@ body.idle { cursor: none; }
 }
 .roll h2 { font-family: var(--display); font-weight: 800; font-size: 24px; margin: 0 0 4px; letter-spacing: .03em; }
 .roll .sub { font-size: 13px; color: #6B6457; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 2px dashed #CFC6B2; }
-.roll ol { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.roll ol {
+  list-style: none; margin: 0; padding: 0;
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.roll ol::-webkit-scrollbar { display: none; }
 .roll li {
   display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: baseline;
   padding: 8px 0; border-bottom: 1px dotted #D8D0BE; font-size: 14px; font-size: clamp(14px, 1.15vw, 18px);
@@ -244,9 +251,6 @@ dialog h2 { font-family: var(--display); font-weight: 800; font-size: 32px; marg
 }
 .row { display: flex; gap: 8px; }
 .row input { flex: 1; min-width: 0; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.check { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-.check input { width: 20px; height: 20px; accent-color: #8A6A12; }
 .btn { border: 1px solid #CFC6B2; background: #fff; color: var(--ink); border-radius: 8px; padding: 10px 14px; cursor: pointer; font-weight: 500; white-space: nowrap; }
 .btn:hover { background: #F4EFE2; }
 .btn.primary { background: #8A6A12; border-color: #8A6A12; color: #fff; }
@@ -261,7 +265,7 @@ dialog h2 { font-family: var(--display); font-weight: 800; font-size: 32px; marg
 /* No flex gap before Safari 14.1 (e.g. iOS 12). inset arrived in the same
    releases, so it is used as the feature test. Margins stand in for gap. */
 @supports not (inset: 0) {
-  .dot, .check input { margin-right: 10px; }
+  .dot { margin-right: 10px; }
   .controls > * + *, .row > * + *, .qr-actions > * + *, .picker-btn > * + *, .picker-menu button > * + *, .actions .left > * + * { margin-left: 8px; }
   .actions > * { margin-bottom: 8px; }
   .flag { margin-right: .4em; }
@@ -273,7 +277,6 @@ dialog h2 { font-family: var(--display); font-weight: 800; font-size: 32px; marg
   body { overflow: auto; }
   .stage { grid-template-columns: 1fr; height: auto; min-height: 100%; }
   .today { padding: 8vh 0; }
-  .two { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .burst.on .tab { animation: none; transform: none; }

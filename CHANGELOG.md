@@ -6,12 +6,16 @@ Each entry describes what changed for people using or running the display.
 ## 2026-11-30
 
 ### Added
+- Note at the bottom of the screen: only new loans from users who haven’t rejected PostHog consent are counted; drawdowns aren’t included.
 - QR button in the top bar opens the setup QR code and **Copy link** in a modal. The button is hidden until a topic is set.
 - Sound on/off button in the top bar.
 - Flag market picker in the top bar to switch the screen's market.
 - Celebration photo under the register tabs on every new loan, per market: Poland, Sweden, Finland, Estonia and Denmark.
 
 ### Changed
+- The till roll scrolls (no visible scrollbar) and shows the last 60 loans instead of 30.
+- The main label reads “Issued amount (30.11.2026)” (today’s date in the market’s time zone) with the market’s flag, instead of “Today · PL”, in slightly smaller type.
+- The settings dialog is titled “Settings”.
 - The start screen is titled “Live Sales Tracker” with a plain **Start** button and no sound note.
 - New Finland celebration photo.
 - The address bar always matches the current settings, so a reload no longer undoes a change.
@@ -20,6 +24,9 @@ Each entry describes what changed for people using or running the display.
 - Markets and EUR rates are fixed in code and no longer editable in Settings or the URL.
 
 ### Removed
+- Denmark, United Kingdom, Spain and Czechia markets, until PostHog sends their loans. Screens set to one of them switch to Poland.
+- Market and sound options in Settings. Use the flag picker and the speaker button in the top bar.
+- The “keep it long and random” hint under the topic in Settings.
 - Topic generation in Settings.
 - The QR code in the bottom-left corner (replaced by the QR modal).
 

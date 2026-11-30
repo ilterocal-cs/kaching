@@ -12,14 +12,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- build:assets -->
-<link rel="stylesheet" href="./assets/css/style.css?v=919d492986">
+<link rel="stylesheet" href="./assets/css/style.css?v=043403505a">
 <script type="importmap">
 {
   "imports": {
     "./assets/js/celebrate.js": "./assets/js/celebrate.js?v=bc7b0120b6",
     "./assets/js/clock.js": "./assets/js/clock.js?v=0683fdc4c1",
     "./assets/js/coins.js": "./assets/js/coins.js?v=a8e2063186",
-    "./assets/js/config.js": "./assets/js/config.js?v=93f1398ac3",
+    "./assets/js/config.js": "./assets/js/config.js?v=0346da0b24",
     "./assets/js/day.js": "./assets/js/day.js?v=187088ee74",
     "./assets/js/dialog.js": "./assets/js/dialog.js?v=84503b01cb",
     "./assets/js/flags.js": "./assets/js/flags.js?v=ebd87b5dd2",
@@ -31,10 +31,10 @@
     "./assets/js/qr.js": "./assets/js/qr.js?v=231b294bb3",
     "./assets/js/sales.js": "./assets/js/sales.js?v=36f6c23cb9",
     "./assets/js/screen.js": "./assets/js/screen.js?v=6bac2389a7",
-    "./assets/js/settings.js": "./assets/js/settings.js?v=12f0e33b1c",
+    "./assets/js/settings.js": "./assets/js/settings.js?v=cf45b54bd0",
     "./assets/js/sound.js": "./assets/js/sound.js?v=5839438c71",
     "./assets/js/storage.js": "./assets/js/storage.js?v=638f8f3968",
-    "./assets/js/ui.js": "./assets/js/ui.js?v=d32d2264ce",
+    "./assets/js/ui.js": "./assets/js/ui.js?v=c03676d86c",
     "./assets/js/util.js": "./assets/js/util.js?v=49b725b52d"
   }
 }
@@ -42,7 +42,7 @@
 <link rel="modulepreload" href="./assets/js/celebrate.js?v=bc7b0120b6">
 <link rel="modulepreload" href="./assets/js/clock.js?v=0683fdc4c1">
 <link rel="modulepreload" href="./assets/js/coins.js?v=a8e2063186">
-<link rel="modulepreload" href="./assets/js/config.js?v=93f1398ac3">
+<link rel="modulepreload" href="./assets/js/config.js?v=0346da0b24">
 <link rel="modulepreload" href="./assets/js/day.js?v=187088ee74">
 <link rel="modulepreload" href="./assets/js/dialog.js?v=84503b01cb">
 <link rel="modulepreload" href="./assets/js/flags.js?v=ebd87b5dd2">
@@ -53,10 +53,10 @@
 <link rel="modulepreload" href="./assets/js/qr.js?v=231b294bb3">
 <link rel="modulepreload" href="./assets/js/sales.js?v=36f6c23cb9">
 <link rel="modulepreload" href="./assets/js/screen.js?v=6bac2389a7">
-<link rel="modulepreload" href="./assets/js/settings.js?v=12f0e33b1c">
+<link rel="modulepreload" href="./assets/js/settings.js?v=cf45b54bd0">
 <link rel="modulepreload" href="./assets/js/sound.js?v=5839438c71">
 <link rel="modulepreload" href="./assets/js/storage.js?v=638f8f3968">
-<link rel="modulepreload" href="./assets/js/ui.js?v=d32d2264ce">
+<link rel="modulepreload" href="./assets/js/ui.js?v=c03676d86c">
 <link rel="modulepreload" href="./assets/js/util.js?v=49b725b52d">
 <script type="module" src="./assets/js/main.js?v=e4def7ca1b"></script>
 <!-- /build:assets -->
@@ -92,10 +92,11 @@
       </div>
 
       <section class="today" aria-label="Today’s loans issued">
-        <p class="today-label"><span class="flag" id="flag" aria-hidden="true"></span><span id="todayLabel">Today</span></p>
+        <p class="today-label"><span class="flag" id="flag" aria-hidden="true"></span><span id="todayLabel">Issued amount</span></p>
         <div class="total" id="total">€0.00</div>
         <div class="count" id="count"><strong>0</strong> loans issued</div>
       </section>
+      <p class="note">Only new loans from users who haven’t rejected PostHog consent. Drawdowns aren’t included.</p>
     </main>
 
     <div class="side">
@@ -135,31 +136,18 @@
 
   <dialog id="settings">
     <form method="dialog" id="form" novalidate>
-      <h2>Display settings</h2>
+      <h2>Settings</h2>
 
       <label class="field">
         <span>ntfy topic</span>
         <input type="text" name="topic" autocomplete="off" spellcheck="false" placeholder="e.g. kaching-x7f2q9…">
-        <p class="hint">Keep it long and random. Anyone who knows the topic can see your loans and send fake ones.</p>
       </label>
 
       <label class="field">
-        <span>Market</span>
-        <select name="market"></select>
-        <p class="hint">This screen only counts loans from this market.</p>
+        <span>Big loan from (EUR)</span>
+        <input type="number" name="big" min="0" step="any">
+        <p class="hint">Loans worth at least this many euros get a bigger celebration.</p>
       </label>
-
-      <div class="two">
-        <label class="field">
-          <span>Big loan from (EUR)</span>
-          <input type="number" name="big" min="0" step="any">
-          <p class="hint">Loans worth at least this many euros get a bigger celebration.</p>
-        </label>
-        <div class="field">
-          <span>Sound</span>
-          <label class="check"><input type="checkbox" name="sound"> Play the ka-ching</label>
-        </div>
-      </div>
 
       <div class="hook">
         <strong>Webhook URL for PostHog</strong>
