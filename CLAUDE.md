@@ -27,6 +27,10 @@ Hosted on GitHub Pages: https://ilterocal-cs.github.io/kaching/ (deployed from `
 - **No audio files; images only for celebration photos.** The sound is synthesized with the Web Audio API and coins are drawn on a canvas. The only images are per-market celebration photos in `public/assets/img/` (`<market>-celebrate.jpg`, currently `pl-`, `se-`, `fi-`, `ee-` and `dk-`), mapped in `PHOTOS` in `celebrate.js` and shown under the register tabs on every loan (`#burstPhoto`). Markets without an entry show no photo. Don't add other images unless asked. `build.mjs` doesn't hash images, so replacing a photo needs a new file name to bust caches.
 - **Only external resources:** ntfy.sh (the data) and Google Fonts (Big Shoulders Display, Instrument Sans), with system font fallbacks. The page must still work if fonts fail to load.
 
+## Changelog
+
+Document every change in `CHANGELOG.md` (repo root, never in `public/`) in the same commit as the change. Add entries under the current date's heading (create it if missing, newest first) in the `Added`, `Changed`, `Fixed` or `Removed` section. Write what changed for people using or running the display, in plain words, one line per change. Purely internal refactors with no visible effect can be skipped.
+
 ## Code map (`public/assets/js/`)
 
 One ES module per job; each file starts with a comment saying what it does. `main.js` is the entry point.

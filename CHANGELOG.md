@@ -1,0 +1,54 @@
+# Changelog
+
+All notable changes to the ka-ching display. Newest first, grouped by date.
+Each entry describes what changed for people using or running the display.
+
+## 2026-11-30
+
+### Added
+- QR button in the top bar opens the setup QR code and **Copy link** in a modal. The button is hidden until a topic is set.
+- Sound on/off button in the top bar.
+- Flag market picker in the top bar to switch the screen's market.
+- Celebration photo under the register tabs on every new loan, per market: Poland, Sweden, Finland, Estonia and Denmark.
+
+### Changed
+- The address bar always matches the current settings, so a reload no longer undoes a change.
+- Amounts show in whole units with local currency symbols (`€2,000`, `2,000 zł`). In the pop-up, the euro value shows large for non-euro markets.
+- Test loans are worth a random €1,000–10,000 in the market's currency.
+- Markets and EUR rates are fixed in code and no longer editable in Settings or the URL.
+
+### Removed
+- Topic generation in Settings.
+- The QR code in the bottom-left corner (replaced by the QR modal).
+
+## 2026-11-28
+
+### Added
+- Setup QR code with this screen's full setup link, generated in the page, and a **Copy link** button under it.
+- Market flag next to the "Today" label.
+- Support for old Safari (iOS 12): fallbacks for the settings dialog, layout, audio and full screen.
+
+### Changed
+- The day is counted in the selected market's time zone, not the device's. A day saved in another time zone starts fresh.
+- The page is split into ES modules with hashed file names for cache busting, and only `public/` is published (GitHub Pages workflow).
+- Visible wording talks about loans ("loans issued") instead of sales.
+- The total and till roll amounts show without cents. The market label and flag are half the size of the total.
+- `tunnel.sh` reads local test parameters and waits for DNS before printing the URL.
+
+### Fixed
+- The screen wake lock is taken again whenever the system drops it.
+
+## 2026-11-27
+
+### Added
+- First version: a static page that listens to an ntfy.sh topic and, for every loan, plays a synthesized cash-register sound, shows the amount in register pop-up tabs and bursts coins. Between loans it shows today's total, the loan count and a till roll.
+- Per-market display with fixed EUR rates for 8 markets (PL, SE, DK, FI, EE, UK, ES, CZ). Each screen counts only its own market.
+- `tunnel.sh` to serve the page on a public HTTPS URL through a Cloudflare tunnel.
+- `noindex` meta tag to keep the live page out of search engines.
+
+### Changed
+- Default big-loan threshold set to €4,000.
+- Documented `loan_issued` as the PostHog event.
+
+### Fixed
+- Changing the topic through the URL now takes effect.
