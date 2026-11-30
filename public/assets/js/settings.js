@@ -1,5 +1,6 @@
 // Settings dialog: topic, market, big-sale threshold, sound, test sale and reset.
 import { $ } from "./util.js";
+import { modal } from "./dialog.js";
 import { cfg, defaults, TOPIC_RE, setCfg } from "./config.js";
 import { renderTotals, renderQr } from "./ui.js";
 import { resetToday, startFreshDay } from "./ledger.js";
@@ -10,30 +11,7 @@ import { renderSoundBtn } from "./mute.js";
 
 const dlg = $("settings"), form = $("form");
 
-// Older browsers (Safari < 15.4, e.g. iOS 12) have no <dialog>: show it with a
-// class and our own backdrop instead, closing on Escape or a backdrop tap.
-const nativeDialog = typeof dlg.showModal === "function";
-let backdrop = null;
-function showDlg() {
-  if (nativeDialog) return dlg.showModal();
-  if (!backdrop) {
-    backdrop = document.createElement("div");
-    backdrop.className = "dialog-backdrop";
-    backdrop.addEventListener("click", closeDlg);
-    document.body.appendChild(backdrop);
-  }
-  backdrop.hidden = false;
-  dlg.classList.add("fallback");
-  dlg.setAttribute("open", "");
-}
-function closeDlg() {
-  if (nativeDialog) return dlg.close();
-  dlg.removeAttribute("open");
-  if (backdrop) backdrop.hidden = true;
-}
-if (!nativeDialog) addEventListener("keydown", (e) => { if (e.key === "Escape" && isSettingsOpen()) closeDlg(); });
-
-export const isSettingsOpen = () => dlg.hasAttribute("open");
+const { show: showDlg, close: closeDlg } = modal(dlg);
 
 function updateHook() {
   const t = form.topic.value.trim();

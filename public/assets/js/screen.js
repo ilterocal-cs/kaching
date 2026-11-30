@@ -1,6 +1,6 @@
 // Screen helpers: keep the display awake, hide controls when idle, full screen.
 import { $ } from "./util.js";
-import { isSettingsOpen } from "./settings.js";
+import { anyDialogOpen } from "./dialog.js";
 
 // Screen Wake Lock (Chrome, Edge, Safari 16.4+, Firefox 126+). Taken after the start
 // click and re-taken whenever the system drops it (tab hidden, battery saver, etc.).
@@ -26,7 +26,7 @@ let idleTimer;
 export function wake() {
   document.body.classList.remove("idle");
   clearTimeout(idleTimer);
-  idleTimer = setTimeout(() => { if (!isSettingsOpen()) document.body.classList.add("idle"); }, 3500);
+  idleTimer = setTimeout(() => { if (!anyDialogOpen()) document.body.classList.add("idle"); }, 3500);
 }
 ["mousemove", "pointerdown", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, wake, { passive: true }));
 

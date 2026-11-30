@@ -1,10 +1,11 @@
-// Rendering of the main screen: total, count, till roll, status and the setup QR code.
+// Rendering of the main screen: total, count, till roll, status and the setup QR code modal.
 import { $, fmt, reducedMotion } from "./util.js";
 import { fmtTime, fmtToday } from "./clock.js";
 import { cfg, TOPIC_RE, setupUrl } from "./config.js";
 import { day } from "./day.js";
 import { qrMatrix } from "./qr.js";
 import { flagSvg } from "./flags.js";
+import { modal } from "./dialog.js";
 
 const totalEl = $("total"), countEl = $("count"), rollList = $("rollList"), rollDate = $("rollDate");
 const statusEl = $("status"), statusText = $("statusText");
@@ -83,6 +84,13 @@ export function setStatus(state) {
   }[state] || state;
 }
 
+// QR modal, opened from the QR button in the top bar.
+const qrDlg = modal($("qrDlg"));
+$("qrBtn").addEventListener("click", () => { renderQr(); qrDlg.show(); });
+$("qrCloseBtn").addEventListener("click", qrDlg.close);
+// A click on the native backdrop lands on the <dialog> itself.
+$("qrDlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) qrDlg.close(); });
+
 // Copies the setup link (the same one as the QR code). Falls back to a prompt
 // where the clipboard isn't available (e.g. plain http on another host).
 const qrCopyBtn = $("qrCopyBtn");
@@ -99,9 +107,10 @@ qrCopyBtn.addEventListener("click", async () => {
 
 // QR code with this screen's setup link. Call whenever cfg changes.
 export function renderQr() {
-  const box = $("qr");
+  const box = $("qr"), btn = $("qrBtn");
   const m = TOPIC_RE.test(cfg.topic) ? qrMatrix(setupUrl()) : null;
-  if (!m) { box.hidden = true; return; }
+  btn.hidden = !m;
+  if (!m) { if (qrDlg.isOpen()) qrDlg.close(); return; }
   const n = m.length, q = 4; // q = quiet zone in modules
   let d = "";
   m.forEach((row, y) => row.forEach((dark, x) => { if (dark) d += `M${x + q},${y + q}h1v1h-1z`; }));
@@ -109,5 +118,4 @@ export function renderQr() {
   svg.setAttribute("viewBox", `0 0 ${n + q * 2} ${n + q * 2}`);
   svg.innerHTML = `<path fill="#1E1B16" d="${d}"/>`;
   box.title = setupUrl();
-  box.hidden = false;
 }

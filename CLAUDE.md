@@ -33,7 +33,7 @@ One ES module per job; each file starts with a comment saying what it does. `mai
 
 Shared state: `cfg` (config.js) and `day` (day.js) are exported `let` live bindings. Importers can read and mutate their fields but must replace them only via `setCfg()` / `setDay()`. The shown (animated) total lives privately in `ui.js`.
 
-Dependency direction (no cycles): `util`, `storage`, `qr`, `flags` → `config` → `clock` → `day` → `sales`, `ui`, `sound`, `coins` → `celebrate` → `ledger` → `ntfy` → `mute` → `settings`, `picker` → `screen` → `main`. Keep it acyclic: modules with top-level code (`config`, `day`, `ui`) must not import modules that import them.
+Dependency direction (no cycles): `util`, `storage`, `qr`, `flags`, `dialog` → `config` → `clock` → `day` → `sales`, `ui`, `sound`, `coins` → `celebrate` → `ledger` → `ntfy` → `mute` → `settings`, `picker` → `screen` → `main`. Keep it acyclic: modules with top-level code (`config`, `day`, `ui`) must not import modules that import them.
 
 ## Key behaviours
 
@@ -108,8 +108,9 @@ Keys `kaching.cfg.v2` (shape: `defaults` in `config.js`) and `kaching.day.v2` (s
 - Fonts: Big Shoulders Display for numbers and headings, Instrument Sans for text.
 - `prefers-reduced-motion`: no tab animation, no coins, no pulse.
 - Layout collapses to one column under 760 px.
-- Right column (`.side`) = till roll. The setup QR code sits at the bottom left, under the total in `.main`.
-- The QR code is generated in-page on purpose: never use a CDN library or an online QR API, because the URL contains the topic. `setupUrl()` includes `topic`, `market`, `big` and `sound=0` when muted. Call `renderQr()` whenever `cfg` changes. The QR is 192–300 px wide (`clamp(192px, 16vw, 300px)`) so it scans from a distance. The **Copy link** button under it copies `setupUrl()` (falls back to `prompt()` without clipboard access) and, like the other controls, fades out when idle. Dark modules on paper background in both themes (scanners need dark-on-light).
+- Right column (`.side`) = till roll.
+- The setup QR code lives in a modal (`#qrDlg`), opened by the QR button (`#qrBtn`) in the top-bar controls. The button is hidden until a topic is set. Modals use `modal()` from `dialog.js` (native `<dialog>` with a fallback for old Safari); the controls don’t fade while any dialog is open.
+- The QR code is generated in-page on purpose: never use a CDN library or an online QR API, because the URL contains the topic. `setupUrl()` includes `topic`, `market`, `big` and `sound=0` when muted. Call `renderQr()` whenever `cfg` changes. The QR is up to 420 px wide (`min(420px, 60vmin, …)`). The **Copy link** button under it copies `setupUrl()` (falls back to `prompt()` without clipboard access). Dark modules on paper background in both themes (scanners need dark-on-light).
 - The main screen is meant to be read from across a room: big type, minimal text, controls hidden when idle.
 - Copy: sentence case, plain words, typographic apostrophes (’) in visible text.
 - Visible wording is about loans, not sales: "loans issued", "New loan", "Big loan!", "Test loan", "Play a test loan". Code identifiers (`sale`, `parseSale`, `day.sales`) keep the old names.
