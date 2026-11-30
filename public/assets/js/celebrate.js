@@ -8,7 +8,7 @@ import { coinBurst } from "./coins.js";
 const burst = $("burst"), windowEl = $("window"), burstLabel = $("burstLabel"), photo = $("burstPhoto");
 
 // Celebration photo per market, shown under the tabs. Markets without one show no photo.
-const PHOTOS = { PL: "pl-celebrate.jpg", SE: "se-celebrate.jpg", FI: "fi-celebrate.jpg", EE: "ee-celebrate.jpg" };
+const PHOTOS = { PL: "pl-celebrate.jpg", SE: "se-celebrate.jpg", FI: "fi-celebrate.jpg", EE: "ee-celebrate.jpg", DK: "dk-celebrate.jpg" };
 const photoUrl = (market) => PHOTOS[market] ? `./assets/img/${PHOTOS[market]}` : "";
 
 // Point the photo at the current market's image (also preloads it, since the overlay is invisible).
