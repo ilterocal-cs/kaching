@@ -76,6 +76,8 @@ body.idle { cursor: none; }
 }
 .icon-btn:hover { background: var(--line); }
 .icon-btn svg { width: 20px; height: 20px; }
+.sound-btn .off, .sound-btn[aria-pressed="true"] .on { display: none; }
+.sound-btn[aria-pressed="true"] .off { display: inline; }
 
 /* ---------- market picker (top bar) ---------- */
 .picker { position: relative; }

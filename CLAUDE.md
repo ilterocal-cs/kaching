@@ -33,7 +33,7 @@ One ES module per job; each file starts with a comment saying what it does. `mai
 
 Shared state: `cfg` (config.js) and `day` (day.js) are exported `let` live bindings. Importers can read and mutate their fields but must replace them only via `setCfg()` / `setDay()`. The shown (animated) total lives privately in `ui.js`.
 
-Dependency direction (no cycles): `util`, `storage`, `qr`, `flags` → `config` → `clock` → `day` → `sales`, `ui`, `sound`, `coins` → `celebrate` → `ledger` → `ntfy` → `settings`, `picker` → `screen` → `main`. Keep it acyclic: modules with top-level code (`config`, `day`, `ui`) must not import modules that import them.
+Dependency direction (no cycles): `util`, `storage`, `qr`, `flags` → `config` → `clock` → `day` → `sales`, `ui`, `sound`, `coins` → `celebrate` → `ledger` → `ntfy` → `mute` → `settings`, `picker` → `screen` → `main`. Keep it acyclic: modules with top-level code (`config`, `day`, `ui`) must not import modules that import them.
 
 ## Key behaviours
 
@@ -82,6 +82,7 @@ Dependency direction (no cycles): `util`, `storage`, `qr`, `flags` → `config` 
 ### Sound
 
 - Browsers block audio until a user gesture. The start gate's click calls `audio()` to create and resume the `AudioContext`. Keep that gate.
+- The speaker button in the top bar (`mute.js`, `#soundBtn`) toggles `cfg.sound`, which is saved in `localStorage` like the Settings checkbox; turning it on also calls `audio()`. Call `renderSoundBtn()` after anything else changes `cfg.sound`. It fades out with the other controls when idle.
 - `kaching` = noise burst + falling triangle thunk ("ka") then two inharmonic bell stacks ("ching").
 
 ### Day rollover

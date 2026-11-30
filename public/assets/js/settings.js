@@ -6,6 +6,7 @@ import { resetToday, startFreshDay } from "./ledger.js";
 import { enqueue, setPhoto } from "./celebrate.js";
 import { audio } from "./sound.js";
 import { connect } from "./ntfy.js";
+import { renderSoundBtn } from "./mute.js";
 
 const dlg = $("settings"), form = $("form");
 
@@ -93,6 +94,7 @@ form.addEventListener("submit", (e) => {
   if (changedStream) startFreshDay();
   renderTotals();
   renderQr();
+  renderSoundBtn();
   setPhoto();
   closeDlg();
   connect();

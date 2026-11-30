@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- build:assets -->
-<link rel="stylesheet" href="./assets/css/style.css?v=3df6100628">
+<link rel="stylesheet" href="./assets/css/style.css?v=f993030413">
 <script type="importmap">
 {
   "imports": {
@@ -23,13 +23,14 @@
     "./assets/js/day.js": "./assets/js/day.js?v=187088ee74",
     "./assets/js/flags.js": "./assets/js/flags.js?v=ebd87b5dd2",
     "./assets/js/ledger.js": "./assets/js/ledger.js?v=0dae01c1e1",
-    "./assets/js/main.js": "./assets/js/main.js?v=fb25c253a4",
+    "./assets/js/main.js": "./assets/js/main.js?v=e4def7ca1b",
+    "./assets/js/mute.js": "./assets/js/mute.js?v=89113d5f39",
     "./assets/js/ntfy.js": "./assets/js/ntfy.js?v=544dd47cea",
     "./assets/js/picker.js": "./assets/js/picker.js?v=378c30f72b",
     "./assets/js/qr.js": "./assets/js/qr.js?v=231b294bb3",
     "./assets/js/sales.js": "./assets/js/sales.js?v=36f6c23cb9",
     "./assets/js/screen.js": "./assets/js/screen.js?v=7054b6100e",
-    "./assets/js/settings.js": "./assets/js/settings.js?v=85a2ab56f2",
+    "./assets/js/settings.js": "./assets/js/settings.js?v=e84e8ec60d",
     "./assets/js/sound.js": "./assets/js/sound.js?v=5839438c71",
     "./assets/js/storage.js": "./assets/js/storage.js?v=638f8f3968",
     "./assets/js/ui.js": "./assets/js/ui.js?v=dd956e1e03",
@@ -44,17 +45,18 @@
 <link rel="modulepreload" href="./assets/js/day.js?v=187088ee74">
 <link rel="modulepreload" href="./assets/js/flags.js?v=ebd87b5dd2">
 <link rel="modulepreload" href="./assets/js/ledger.js?v=0dae01c1e1">
+<link rel="modulepreload" href="./assets/js/mute.js?v=89113d5f39">
 <link rel="modulepreload" href="./assets/js/ntfy.js?v=544dd47cea">
 <link rel="modulepreload" href="./assets/js/picker.js?v=378c30f72b">
 <link rel="modulepreload" href="./assets/js/qr.js?v=231b294bb3">
 <link rel="modulepreload" href="./assets/js/sales.js?v=36f6c23cb9">
 <link rel="modulepreload" href="./assets/js/screen.js?v=7054b6100e">
-<link rel="modulepreload" href="./assets/js/settings.js?v=85a2ab56f2">
+<link rel="modulepreload" href="./assets/js/settings.js?v=e84e8ec60d">
 <link rel="modulepreload" href="./assets/js/sound.js?v=5839438c71">
 <link rel="modulepreload" href="./assets/js/storage.js?v=638f8f3968">
 <link rel="modulepreload" href="./assets/js/ui.js?v=dd956e1e03">
 <link rel="modulepreload" href="./assets/js/util.js?v=49b725b52d">
-<script type="module" src="./assets/js/main.js?v=fb25c253a4"></script>
+<script type="module" src="./assets/js/main.js?v=e4def7ca1b"></script>
 <!-- /build:assets -->
 </head>
 <body>
@@ -72,6 +74,9 @@
             </button>
             <ul class="picker-menu" id="pickerMenu" aria-label="Market" hidden></ul>
           </div>
+          <button type="button" class="icon-btn sound-btn" id="soundBtn" aria-pressed="false" aria-label="Mute sound" title="Mute sound">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg>
+          </button>
           <button class="icon-btn" id="fsBtn" aria-label="Full screen" title="Full screen">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
           </button>

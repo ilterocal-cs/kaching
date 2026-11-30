@@ -157,7 +157,7 @@ A Cloudflare Worker could later replace ntfy to verify a webhook secret and fetc
 | --- | --- |
 | Status says "Not set up: open settings" | No valid topic. Open Settings or add `?topic=` to the URL. |
 | Status stuck on "Connection lost, retrying…" | Network blocks ntfy.sh, or the topic name has invalid characters (allowed: letters, digits, `-`, `_`). |
-| Sale arrives but no sound | Tap **Start display** after loading; check **Sound** in Settings and the device volume. |
+| Sale arrives but no sound | Tap **Start display** after loading; check the speaker button in the top bar (or **Sound** in Settings) and the device volume. |
 | Sale arrives but nothing shows | The message's `market` doesn't match the screen's market, or `amount` is missing. Check the PostHog body and **Settings → Market**. |
 | GitHub Pages 404 | Use `https://ilterocal-cs.github.io/kaching/` (with `/kaching/`). Check the latest run in the repo's **Actions** tab, and that **Settings → Pages → Source** is "GitHub Actions". The repo must be public on a free plan. |
 
