@@ -78,9 +78,10 @@ $("copyBtn").addEventListener("click", async () => {
 });
 $("testBtn").addEventListener("click", () => {
   audio();
-  const amount = Math.round((20 + Math.random() * 180) * 100) / 100;
   closeDlg();
+  // Worth a random €1,000–10,000, in the market's currency (so some are big loans).
   const m = cfg.markets[cfg.market];
+  const amount = Math.round((1000 + Math.random() * 9000) / m.rate);
   enqueue({ amount, currency: m.currency, market: cfg.market, eur: Math.round(amount * m.rate * 100) / 100, label: "", test: true });
 });
 $("resetBtn").addEventListener("click", () => {
