@@ -24,7 +24,7 @@ ntfy.sh is a free public pub/sub service. A topic is just a name in the URL (`ht
 
 ### 1. Pick a topic
 
-Open the page, tap **Start display**, open **Settings** (gear icon) and type a topic name. Pick the screen's **Market**, copy the webhook URL it shows, then **Save**.
+Open the page, tap **Start**, open **Settings** (gear icon) and type a topic name. Pick the screen's **Market**, copy the webhook URL it shows, then **Save**.
 
 Use a long, random topic name. Anyone who knows it can read the sales stream and post fake sales.
 
@@ -52,7 +52,7 @@ Use the destination's test button. The display should ka-ching within a few seco
 
 ### 3. Put it on the office screen
 
-Open the page on the tablet or TV with the topic in the URL, tap **Start display**, and use the full-screen button:
+Open the page on the tablet or TV with the topic in the URL, tap **Start**, and use the full-screen button:
 
 ```
 https://ilterocal-cs.github.io/kaching/?topic=<your-topic>
@@ -134,7 +134,7 @@ It prints a free `https://….trycloudflare.com` URL (no account needed) that se
 
 ## Behaviour notes
 
-- **Sound needs one tap.** Browsers block audio until the page is clicked, which is why the page starts with a **Start display** button.
+- **Sound needs one tap.** Browsers block audio until the page is clicked, which is why the page starts with a **Start** button.
 - **Totals reset at midnight in the market's time zone** (e.g. Warsaw time for PL), whatever the screen's own clock says. The till roll shows times in that zone too. Markets you add use the screen's time zone until one is added in `public/assets/js/clock.js`.
 - **Reloads don't lose sales.** On connect, the page asks ntfy for everything since the last message it saw, or since midnight. ntfy.sh keeps messages for about 12 hours, so a screen that was off longer than that will miss some. Missed sales are counted silently, without a celebration.
 - **State is per browser.** Totals and settings live in `localStorage` on each screen. Two screens count independently.
@@ -157,7 +157,7 @@ A Cloudflare Worker could later replace ntfy to verify a webhook secret and fetc
 | --- | --- |
 | Status says "Not set up: open settings" | No valid topic. Open Settings or add `?topic=` to the URL. |
 | Status stuck on "Connection lost, retrying…" | Network blocks ntfy.sh, or the topic name has invalid characters (allowed: letters, digits, `-`, `_`). |
-| Sale arrives but no sound | Tap **Start display** after loading; check the speaker button in the top bar (or **Sound** in Settings) and the device volume. |
+| Sale arrives but no sound | Tap **Start** after loading; check the speaker button in the top bar (or **Sound** in Settings) and the device volume. |
 | Sale arrives but nothing shows | The message's `market` doesn't match the screen's market, or `amount` is missing. Check the PostHog body and **Settings → Market**. |
 | GitHub Pages 404 | Use `https://ilterocal-cs.github.io/kaching/` (with `/kaching/`). Check the latest run in the repo's **Actions** tab, and that **Settings → Pages → Source** is "GitHub Actions". The repo must be public on a free plan. |
 

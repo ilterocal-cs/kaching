@@ -217,9 +217,8 @@ canvas#coins { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100
   background: var(--bg); padding: 24px; cursor: pointer;
 }
 .gate h1 { font-family: var(--display); font-weight: 900; font-size: 102px; font-size: clamp(56px, 10vw, 150px); color: var(--brass); margin: 0; line-height: .9; }
-.gate p { color: var(--muted); font-size: 16px; font-size: clamp(16px, 1.6vw, 22px); max-width: 34ch; margin: 18px auto 28px; line-height: 1.45; }
 .gate .start {
-  border: 0; border-radius: 999px; padding: 16px 34px; cursor: pointer;
+  border: 0; border-radius: 999px; padding: 16px 34px; margin-top: 36px; cursor: pointer;
   background: var(--brass); color: #10241B; font-weight: 600; font-size: 18px;
 }
 .gate[hidden] { display: none; }

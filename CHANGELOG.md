@@ -12,6 +12,7 @@ Each entry describes what changed for people using or running the display.
 - Celebration photo under the register tabs on every new loan, per market: Poland, Sweden, Finland, Estonia and Denmark.
 
 ### Changed
+- The start screen is titled “Live Sales Tracker” with a plain **Start** button and no sound note.
 - New Finland celebration photo.
 - The address bar always matches the current settings, so a reload no longer undoes a change.
 - Amounts show in whole units with local currency symbols (`€2,000`, `2,000 zł`). In the pop-up, the euro value shows large for non-euro markets.
