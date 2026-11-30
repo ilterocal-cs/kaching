@@ -93,6 +93,10 @@ Dependency direction (no cycles): `util`, `storage`, `qr`, `flags` → `config` 
 - "Reset today" keeps `ids` and `lastId` so already-seen messages aren't counted again.
 - `day.topic` records the topic. Loading with a different topic (settings or `?topic=`) starts a fresh day, so a `lastId` from another topic is never used as `?since=`.
 
+## Address bar
+
+`setCfg()` (and the initial load) rewrites the address bar with `history.replaceState` to the current settings (`topic` when set, `market`, `big`, `sound=0` when muted), the same parameters as `setupUrl()`. No reload, no history entry. URL parameters win over saved settings on load, so keeping the URL in sync is what stops a stale `?sound=0` or `?market=` from undoing a change after a reload. Change settings only via `setCfg()` so the URL stays in step.
+
 ## localStorage
 
 Keys `kaching.cfg.v2` (shape: `defaults` in `config.js`) and `kaching.day.v2` (shape: `freshDay()` in `day.js`). If you change either shape incompatibly, bump the key suffix (`.v2`) rather than migrating.

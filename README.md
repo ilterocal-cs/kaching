@@ -62,7 +62,7 @@ A tablet or a Fire TV stick with a full browser works better than most built-in 
 
 ## URL parameters
 
-All settings can be passed in the URL, so one link sets up any screen. URL values override and are saved to that browser.
+All settings can be passed in the URL, so one link sets up any screen. URL values override and are saved to that browser. The address bar updates itself whenever a setting changes (no reload), so reloading or bookmarking keeps the current settings.
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |

@@ -33,15 +33,31 @@ if (qp.get("big") && isFinite(+qp.get("big"))) cfg.big = +qp.get("big");
 if (qp.get("sound") === "0") cfg.sound = false;
 if (!cfg.markets[cfg.market]) cfg.market = Object.keys(cfg.markets)[0];
 store(LS_CFG, cfg);
+syncUrl();
 
 export function setCfg(next) {
   cfg = next;
   store(LS_CFG, cfg);
+  syncUrl();
+}
+
+// Settings as URL parameters (topic left out until one is set).
+function params() {
+  const p = new URLSearchParams();
+  if (cfg.topic) p.set("topic", cfg.topic);
+  p.set("market", cfg.market);
+  p.set("big", String(cfg.big));
+  if (!cfg.sound) p.set("sound", "0");
+  return p;
+}
+
+// Keeps the address bar in step with the settings, without a reload or a history entry,
+// so reloading or bookmarking the page keeps the current settings.
+function syncUrl() {
+  try { history.replaceState(history.state, "", `${location.pathname}?${params()}${location.hash}`); } catch {}
 }
 
 // Link that sets up another screen exactly like this one (shown as a QR code).
 export function setupUrl() {
-  const p = new URLSearchParams({ topic: cfg.topic, market: cfg.market, big: String(cfg.big) });
-  if (!cfg.sound) p.set("sound", "0");
-  return `${location.origin}${location.pathname}?${p}`;
+  return `${location.origin}${location.pathname}?${params()}`;
 }
